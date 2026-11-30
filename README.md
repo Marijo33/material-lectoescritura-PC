@@ -17,6 +17,12 @@ La aplicación se abre en el navegador de la computadora docente. En la pantalla
 
 La creación manual, las imágenes del equipo y de la biblioteca, la pizarra y los PDF funcionan sin internet.
 
+## Actualizar desde el repositorio
+
+Si entregas la aplicación en un CD o una memoria USB, incluye la carpeta oculta `.git` junto con el código y `dependencias`. En el equipo docente, copia la carpeta completa a una ubicación donde se pueda escribir antes de abrir `Instalar.cmd`. Para distribuir una copia nueva, usa una versión publicada del repositorio y evita incluir `instance`, `.venv` o respaldos de tu equipo.
+
+Para actualizar, cierra la aplicación, conecta el equipo a internet y haz doble clic en `Actualizar.cmd`. El equipo necesita **Git para Windows** y acceso por **SSH** al repositorio configurado. Las credenciales de acceso se configuran en cada equipo. El actualizador consulta la rama vinculada, aplica cambios compatibles y actualiza las librerías de una instalación existente cuando hace falta. La base SQLite, las imágenes y la configuración de Groq se guardan en `instance`.
+
 ## Configurar Groq en esta instalación
 
 La ayuda de IA es opcional y requiere internet al solicitar una propuesta. Si quieres habilitarla, abre `instance/config.py` y escribe tu clave de Groq entre las comillas de `GROQ_API_KEY = ""`. Si la línea falta en una instalación anterior, agrégala al final del archivo. Reinicia la aplicación para aplicar el cambio.
