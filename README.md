@@ -2,26 +2,7 @@
 
 La aplicación se abre en el navegador de la computadora docente. En la pantalla de bienvenida, pulsa **Comenzar** para entrar a **Mis materiales** sin cuenta ni contraseña.
 
-## Instalar y abrir en Windows de 64 bits
-
-1. Copia la carpeta `pg_instalable` completa, incluida `dependencias`.
-2. Si el equipo necesita Python 3.14 de 64 bits, abre el instalador incluido `dependencias\python-3.14.10-amd64.exe` y marca **Add python.exe to PATH**. [Publicación oficial de Python](https://www.python.org/downloads/release/python-31410/).
-3. Haz doble clic en `Instalar.cmd` una vez. La instalación se completa sin conexión y sin pedir datos.
-4. Para abrir la aplicación, haz clic derecho en `iniciar.ps1` y elige **Ejecutar con PowerShell**, o ejecuta este comando desde la carpeta del proyecto:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\iniciar.ps1
-   ```
-
-   El navegador abre `http://127.0.0.1:8000`. Cierra la ventana de inicio para detener la aplicación.
-
 La creación manual, las imágenes del equipo y de la biblioteca, la pizarra y los PDF funcionan sin internet.
-
-## Actualizar desde el repositorio
-
-Si entregas la aplicación en un CD o una memoria USB, incluye la carpeta oculta `.git` junto con el código y `dependencias`. En el equipo docente, copia la carpeta completa a una ubicación donde se pueda escribir antes de abrir `Instalar.cmd`. Para distribuir una copia nueva, usa una versión publicada del repositorio y evita incluir `instance`, `.venv` o respaldos de tu equipo.
-
-Para actualizar, cierra la aplicación, conecta el equipo a internet y haz doble clic en `Actualizar.cmd`. El equipo necesita **Git para Windows** y acceso por **SSH** al repositorio configurado. Las credenciales de acceso se configuran en cada equipo. El actualizador consulta la rama vinculada, aplica cambios compatibles y actualiza las librerías de una instalación existente cuando hace falta. La base SQLite, las imágenes y la configuración de Groq se guardan en `instance`.
 
 ## Configurar Groq en esta instalación
 
@@ -41,3 +22,31 @@ Detén la aplicación y copia la carpeta `instance` completa a tu respaldo. Así
 - Fotografía *Hands Writing on Book*, de cottonbro studio. [Fotografía original](https://www.pexels.com/photo/hands-writing-on-book-6986428/) · [Licencia de Pexels](https://www.pexels.com/license/).
 - Decoración geométrica de las fichas PDF creada para el proyecto. [Imagen de fondo](app/static/img/decoracion_hoja.png).
 - SweetAlert2 11.26.25, © 2014 Tristan Edwards y Limon Monte. [Licencia MIT](app/static/vendor/licencias/SweetAlert2-11.26.25.txt).
+
+## Versión en CD para Windows de 64 bits
+
+### Instalar por primera vez
+
+1. Abre el CD desde el Explorador de archivos y copia la carpeta completa `pg_instalable` a **Documentos** o a otra ubicación de tu equipo donde puedas guardar archivos. Conserva la subcarpeta `dependencias` y la carpeta oculta `.git`, que permite recibir actualizaciones.
+2. Si el equipo aún necesita Python 3.14 de 64 bits, abre `dependencias\python-3.14.10-amd64.exe` desde la copia que hiciste y marca **Add python.exe to PATH** durante la instalación. [Publicación oficial de Python](https://www.python.org/downloads/release/python-31410/).
+3. Desde la carpeta copiada, haz doble clic en `Instalar.cmd`. Este paso se hace una sola vez y funciona sin internet.
+
+### Iniciar la aplicación
+
+1. En la carpeta copiada, haz clic derecho en `iniciar.ps1` y elige **Ejecutar con PowerShell**.
+2. En el navegador, pulsa **Comenzar** para abrir **Mis materiales**. Si el navegador no se abre solo, escribe `http://127.0.0.1:8000` en la barra de direcciones.
+3. Cuando termines, cierra la ventana de PowerShell que inició la aplicación.
+
+Si tu equipo no muestra **Ejecutar con PowerShell**, abre PowerShell en la carpeta copiada y ejecuta el siguiente comando.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\iniciar.ps1
+```
+
+### Buscar e instalar actualizaciones
+
+1. Cierra la aplicación y conéctate a internet. El equipo necesita **Git para Windows** y acceso al repositorio configurado. La copia actual usa SSH. Si el repositorio es privado, la cuenta asociada debe tener permiso de lectura.
+2. Haz doble clic en `Actualizar.cmd` desde la carpeta copiada. Si hay una versión nueva que se puede aplicar, el actualizador descarga los cambios y vuelve a ejecutar la instalación de dependencias cuando ya existe una instalación.
+3. Abre de nuevo `iniciar.ps1`. Tus materiales, imágenes y configuración local siguen en `instance`. Si el actualizador avisa de un problema de acceso o de cambios locales, informa a la persona responsable de mantener la aplicación.
+
+Para preparar el CD, usa una versión publicada del repositorio e incluye `.git` y `dependencias`. Deja fuera `instance`, `.venv` y tus respaldos.
