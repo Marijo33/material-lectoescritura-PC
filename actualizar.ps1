@@ -19,9 +19,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Esta copia necesita una rama vinculada a un repositorio remoto." }
 
     Write-Host "Buscando actualizaciones en $rama..." -ForegroundColor Cyan
-    & git fetch
+    $env:GIT_TERMINAL_PROMPT = "0"
+    & git -c credential.helper= -c credential.interactive=never fetch
     if ($LASTEXITCODE -ne 0) {
-        throw "No se pudo consultar el repositorio. Revisa la conexión y tu acceso por SSH."
+        throw "No se pudo consultar el repositorio. Revisa la conexión y que el repositorio público siga disponible."
     }
 
     $diferencia = & git rev-list --left-right --count 'HEAD...@{upstream}'

@@ -45,7 +45,7 @@ powershell -ExecutionPolicy Bypass -File .\iniciar.ps1
 
 ### Buscar e instalar actualizaciones
 
-1. Cierra la aplicación y conéctate a internet. El equipo necesita **Git para Windows** y acceso al repositorio configurado. La copia actual usa SSH. Si el repositorio es privado, la cuenta asociada debe tener permiso de lectura.
+1. Cierra la aplicación y conéctate a internet. El equipo necesita **Git para Windows**. Las actualizaciones se descargan por HTTPS del repositorio público, sin iniciar sesión en GitHub. [Repositorio de actualizaciones](https://github.com/Marijo33/material-lectoescritura-PC).
 2. Haz doble clic en `Actualizar.cmd` desde la carpeta copiada. Si hay una versión nueva que se puede aplicar, el actualizador descarga los cambios y vuelve a ejecutar la instalación de dependencias cuando ya existe una instalación.
 3. Abre de nuevo `iniciar.ps1`. Tus materiales, imágenes y configuración local siguen en `instance`. Si el actualizador avisa de un problema de acceso o de cambios locales, informa a la persona responsable de mantener la aplicación.
 
