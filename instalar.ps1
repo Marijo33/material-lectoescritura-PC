@@ -55,5 +55,5 @@ GROQ_API_KEY = ""
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host ""
-Write-Host "Instalación terminada. Para usar el sistema ejecuta iniciar.ps1." -ForegroundColor Green
+Write-Host "Instalación terminada. Para abrir el sistema, haz doble clic en Iniciar.cmd." -ForegroundColor Green
 exit 0

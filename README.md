@@ -33,20 +33,14 @@ Detén la aplicación y copia la carpeta `instance` completa a tu respaldo. Así
 
 ### Iniciar la aplicación
 
-1. En la carpeta copiada, haz clic derecho en `iniciar.ps1` y elige **Ejecutar con PowerShell**.
+1. En la carpeta copiada, haz doble clic en `Iniciar.cmd`.
 2. En el navegador, pulsa **Comenzar** para abrir **Mis materiales**. Si el navegador no se abre solo, escribe `http://127.0.0.1:8000` en la barra de direcciones.
-3. Cuando termines, cierra la ventana de PowerShell que inició la aplicación.
-
-Si tu equipo no muestra **Ejecutar con PowerShell**, abre PowerShell en la carpeta copiada y ejecuta el siguiente comando.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\iniciar.ps1
-```
+3. Cuando termines, cierra la ventana de inicio para detener la aplicación.
 
 ### Buscar e instalar actualizaciones
 
 1. Cierra la aplicación y conéctate a internet. El equipo necesita **Git para Windows**. Las actualizaciones se descargan por HTTPS del repositorio público, sin iniciar sesión en GitHub. [Repositorio de actualizaciones](https://github.com/Marijo33/material-lectoescritura-PC).
 2. Haz doble clic en `Actualizar.cmd` desde la carpeta copiada. Si hay una versión nueva que se puede aplicar, el actualizador descarga los cambios y vuelve a ejecutar la instalación de dependencias cuando ya existe una instalación.
-3. Abre de nuevo `iniciar.ps1`. Tus materiales, imágenes y configuración local siguen en `instance`. Si el actualizador avisa de un problema de acceso o de cambios locales, informa a la persona responsable de mantener la aplicación.
+3. Vuelve a abrir la aplicación con `Iniciar.cmd`. Tus materiales, imágenes y configuración local siguen en `instance`. Si el actualizador avisa de un problema de acceso o de cambios locales, informa a la persona responsable de mantener la aplicación.
 
 Para preparar el CD, usa una versión publicada del repositorio e incluye `.git` y `dependencias`. Deja fuera `instance`, `.venv` y tus respaldos.
