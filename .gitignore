@@ -1,0 +1,35 @@
+# Configuración local, base de datos e imágenes subidas
+instance/
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+*.dump
+
+# Entornos y cachés
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+*.log
+
+# Documentos (no forman parte del código)
+*.pdf
+*.docx
+~$*
+docs/
+/respaldos/
+
+# Editores y sistema
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+
+# Copias comprimidas para entregar
+*.zip

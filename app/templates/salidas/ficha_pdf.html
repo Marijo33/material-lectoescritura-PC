@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ material['titulo'] }}</title>
+    <style>
+        @font-face {
+            font-family: AndikaEscolar;
+            src: url("{{ fuente_normal }}");
+        }
+
+        @font-face {
+            font-family: AndikaEscolar;
+            src: url("{{ fuente_negrita }}");
+            font-weight: bold;
+        }
+
+        @font-face {
+            font-family: Carta;
+            src: url("{{ fuente_carta }}");
+        }
+
+        @font-face {
+            font-family: Carta;
+            src: url("{{ fuente_carta }}");
+            font-weight: bold;
+        }
+
+        @font-face {
+            font-family: ComicNeueEscolar;
+            src: url("{{ fuente_comic_neue }}");
+        }
+
+        @font-face {
+            font-family: ComicNeueEscolar;
+            src: url("{{ fuente_comic_neue_negrita }}");
+            font-weight: bold;
+        }
+
+        @font-face {
+            font-family: PatrickHandEscolar;
+            src: url("{{ fuente_patrick_hand }}");
+        }
+
+        @font-face {
+            font-family: PatrickHandEscolar;
+            src: url("{{ fuente_patrick_hand }}");
+            font-weight: bold;
+        }
+
+        @font-face {
+            font-family: DeliusEscolar;
+            src: url("{{ fuente_delius }}");
+        }
+
+        @font-face {
+            font-family: DeliusEscolar;
+            src: url("{{ fuente_delius }}");
+            font-weight: bold;
+        }
+
+        {% if fuente_trebuchet %}
+        @font-face {
+            font-family: TrebuchetMS;
+            src: url("{{ fuente_trebuchet }}");
+        }
+        {% if fuente_trebuchet_negrita %}
+        @font-face {
+            font-family: TrebuchetMS;
+            src: url("{{ fuente_trebuchet_negrita }}");
+            font-weight: bold;
+        }
+        {% endif %}
+        {% endif %}
+
+        {% if fuente_calibri %}
+        @font-face {
+            font-family: CalibriEscolar;
+            src: url("{{ fuente_calibri }}");
+        }
+        {% if fuente_calibri_negrita %}
+        @font-face {
+            font-family: CalibriEscolar;
+            src: url("{{ fuente_calibri_negrita }}");
+            font-weight: bold;
+        }
+        {% endif %}
+        {% endif %}
+
+        @page {
+            size: A4;
+            margin: 16mm 24mm;
+            background-image: url("{{ fondo }}");
+        }
+
+        body {
+            font-family: "{{ familia_fuente }}";
+
+            font-size: {{ (13 * escala)|round(1) }}pt;
+            color: #203e46;
+        }
+
+        h1 {
+            font-size: {{ (25.5 * escala)|round(1) }}pt;
+            text-align: center;
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        .grado {
+            font-size: {{ (13.5 * escala)|round(1) }}pt;
+            text-align: center;
+            color: #526973;
+            margin: 0 0 12pt;
+        }
+
+        .alumno { margin: 8pt 0 4pt; }
+
+        .alumno td {
+            font-size: {{ (14.25 * escala)|round(1) }}pt;
+            padding: 4pt 0;
+        }
+
+        .linea {
+            border-bottom: 1pt solid #1e2b41;
+        }
+
+        .actividad {
+            margin-top: 12pt;
+            page-break-inside: auto;
+        }
+
+        .actividad-corta {
+            page-break-inside: avoid;
+        }
+
+        .actividad-corta .lectura,
+        .actividad-corta .ejercicio,
+        .actividad-corta .sopa,
+        .actividad-corta .crucigrama {
+            page-break-inside: auto;
+        }
+
+        .cabecera {
+            margin-bottom: 4pt;
+            page-break-after: avoid;
+        }
+
+        .cabecera td {
+            vertical-align: middle;
+            border-top: 2.25pt solid #dbe5e4;
+        }
+
+        .numero {
+            width: {{ (29 * escala)|round(1) }}pt;
+            padding: 4pt 0;
+            font-family: AndikaEscolar;
+            font-weight: bold;
+            font-size: {{ (15 * escala)|round(1) }}pt;
+            text-align: center;
+        }
+
+        .titulo {
+            font-size: {{ (16.5 * escala)|round(1) }}pt;
+            font-weight: bold;
+            padding: 4pt 8pt;
+            background-color: white;
+        }
+
+        .consigna {
+            page-break-after: avoid;
+            font-size: {{ (13.5 * escala)|round(1) }}pt;
+            margin: 1pt 0 8pt;
+            padding: 0 3pt;
+        }
+
+        .lectura {
+            page-break-inside: avoid;
+
+            font-size: {{ (15 * escala)|round(1) }}pt;
+            line-height: 1.5;
+            margin: 4pt 0;
+        }
+
+        .lectura-lado { width: 100%; }
+        .lectura-lado td { vertical-align: middle; }
+        .lectura-lado-imagen { text-align: center; }
+        .lectura-lado-texto { padding: 5pt 8pt; }
+        .lectura-lado-texto .lectura { page-break-inside: auto; }
+
+        .nota {
+            font-size: {{ (10 * escala)|round(1) }}pt;
+            color: #56607e;
+        }
+
+        .ejercicio {
+            page-break-inside: avoid;
+        }
+
+        .pregunta {
+            page-break-after: avoid;
+
+            font-size: {{ (13 * escala)|round(1) }}pt;
+            margin: 8pt 0 2pt;
+        }
+
+        .casilla {
+            border: 1pt solid #526973;
+        }
+
+        .opcion-respuesta { padding: 2pt 6pt; border: .75pt solid #dbe5e4; }
+
+        .silaba {
+            border: .75pt solid #dbe5e4;
+            font-size: {{ (14 * escala)|round(1) }}pt;
+            font-weight: bold;
+            text-align: center;
+            padding: 4pt 3pt;
+        }
+
+        .fichas { margin: 3pt 0; }
+        .orden { margin-bottom: 7pt; }
+        .orden td { vertical-align: middle; }
+        .orden .orden-pista { padding: 3pt 5pt; text-align: center; }
+        .orden .respuesta { border: .8pt solid #a8b9c9; }
+
+        .respuesta {
+            border-bottom: .8pt solid #a8b9c9;
+            height: {{ (18 * escala)|round(1) }}pt;
+        }
+
+        .enlace { margin: 4pt 0; }
+        .enlace td { vertical-align: middle; text-align: center; }
+        .enlace .opcion {
+            border: .85pt solid #ab91c5;
+            background-color: #f0ebfd;
+            padding: 5pt;
+            font-size: {{ (14 * escala)|round(1) }}pt;
+        }
+        .enlace .punto {
+            padding: 0 3pt;
+            font: 16pt AndikaEscolar;
+            color: #6741d9;
+        }
+
+        .completar { margin: 3pt 0; }
+        .completar-ejercicio {
+            border: .75pt solid #b2d7d9;
+            background-color: #f3fbfb;
+            padding: 5pt 4pt;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .apoyo {
+            text-align: center;
+            margin: 2pt 0 4pt;
+            color: #395359;
+            font-size: {{ (11 * escala)|round(1) }}pt;
+        }
+        .palabra-incompleta {
+            text-align: center;
+            margin: 2pt 0;
+            font-weight: bold;
+            font-size: {{ (14 * escala)|round(1) }}pt;
+        }
+        .hueco {
+            font-family: AndikaEscolar;
+            color: #087984;
+        }
+
+        .pista-ejercicio {
+            border: .75pt solid #dacbec;
+            background: #faf6ff;
+        }
+
+        .imagen-principal {
+            text-align: center;
+            margin: 6pt 0;
+        }
+
+        .caja {
+            border: 1pt solid #1f2547;
+            text-align: center;
+
+            font-size: {{ (13 * escala)|round(1) }}pt;
+            font-weight: bold;
+            padding: 3pt;
+        }
+
+        .sopa,
+        .crucigrama {
+            page-break-inside: avoid;
+        }
+
+        .sopa td {
+            border: 0.75pt solid #9aa3b8;
+            text-align: center;
+            font-family: "{{ familia_fuente }}";
+
+            font-size: {{ (14 * escala)|round(1) }}pt;
+            font-weight: bold;
+
+            height: {{ (20 * escala)|round(1) }}pt;
+            padding-top: 3pt;
+        }
+
+        .trazo {
+            font-size: {{ (26 * escala)|round(1) }}pt;
+
+            height: {{ (34 * escala)|round(1) }}pt;
+            border-bottom: 1.5pt solid #7d879c;
+            border-top: 0.75pt dashed #b9c3d6;
+            margin: 6pt 0;
+            padding-left: 4pt;
+
+            {% if material['letra'] != 'carta' %}letter-spacing: 2pt;{% endif %}
+        }
+
+        .modelo {
+            font-weight: bold;
+        }
+
+        .repaso {
+            color: #c3cad8;
+        }
+
+        .operaciones td {
+            font-size: {{ (17 * escala)|round(1) }}pt;
+            padding: 8pt 0;
+        }
+
+        .numero-op {
+            text-align: right;
+
+            font-size: {{ (17 * escala)|round(1) }}pt;
+            padding: 1pt 4pt;
+        }
+
+        .numero-op.linea {
+            border-bottom: 1.5pt solid #1f2547;
+        }
+
+        .conteo {
+            margin: 5pt 0;
+        }
+
+        .conteo td {
+            vertical-align: middle;
+            padding: 4pt 0;
+        }
+        .conteo .figuras-ajustadas td { vertical-align: top; padding: 2pt; }
+
+        .cifra {
+            font-size: {{ (20 * escala)|round(1) }}pt;
+            font-weight: bold;
+        }
+
+        .en-letras {
+            font-size: {{ (15 * escala)|round(1) }}pt;
+            font-weight: bold;
+        }
+
+        .indice {
+            font-size: {{ (12 * escala)|round(1) }}pt;
+            color: #56607e;
+        }
+
+        /* Sin altura fija: xhtml2pdf achica el texto de la fila si una celda la tiene. */
+        .casilla-numero {
+            padding: 9pt 3pt;
+        }
+
+        .linea-escribir {
+            border-bottom: 1pt solid #1f2547;
+            padding-top: 14pt;
+        }
+
+        .crucigrama td {
+            padding: 1pt 2pt;
+            vertical-align: top;
+            font-family: "{{ familia_fuente }}";
+            font-size: 7pt;
+            font-weight: bold;
+            color: #ae3ec9;
+        }
+
+        .crucigrama .casilla-cruci {
+            border: 1pt solid #1f2547;
+        }
+
+        .flecha {
+            font-family: AndikaEscolar;
+        }
+
+        .pistas td {
+            padding: 4pt;
+            text-align: center;
+            vertical-align: top;
+
+            font-size: {{ (11 * escala)|round(1) }}pt;
+        }
+
+        .texto-base {
+            border-left: 2.25pt solid #458876;
+            padding: 4pt 8pt;
+        }
+
+        .vf-texto { padding: 5pt 5pt 5pt 0; }
+        .vf .caja { border-color: #d9b6a3; background: #fff0e6; font-family: AndikaEscolar; }
+        .casilla-numero { border-color: #939ddb; background: #eaedfb; }
+
+        /* Lugar que queda en blanco en una actividad incompleta. */
+        .vacio td {
+            border: 1pt dashed #9aa3b8;
+            padding: 40pt 0;
+        }
+    </style>
+</head>
+
+{% macro dibujo(imagen) -%}
+<img src="{{ imagen.ruta }}"{% if imagen.ancho %} width="{{ imagen.ancho }}"{% endif %} height="{{ imagen.alto }}">
+{%- endmacro %}
+
+{% macro dibujo_posicionado(imagen, ancho) %}
+{% if imagen.x is defined or imagen.arriba %}
+    {% set margen = ([ancho - (imagen.ancho or imagen.alto) * 0.75, 0]|max * imagen.x / 100) if imagen.x is defined else 0 %}
+    <p style="margin: 0; padding-top: {{ imagen.arriba|default(0) }}pt; padding-left: {{ margen|round(1) }}pt; text-align: {{ 'left' if imagen.x is defined else 'center' }};">{{ dibujo(imagen) }}</p>
+{% else %}
+    {{ dibujo(imagen) }}
+{% endif %}
+{% endmacro %}
+
+{% macro texto_de_actividad(lineas, actividad) %}
+{% for linea in lineas %}
+<p class="lectura texto-base" style="border-left-color: {{ actividad.color }}; background-color: {{ actividad.fondo }};">{{ linea }}</p>
+{% endfor %}
+{% endmacro %}
+
+{% macro lectura_de_actividad(actividad) %}
+{% set texto = actividad.contenido.get('texto', '') %}
+{% set lineas = parrafos_pdf(texto) %}
+{% if actividad.imagen_posicion == 'arriba' %}
+    {{ texto_de_actividad(lineas, actividad) }}
+{% else %}
+    {# El texto largo continúa fuera de la tabla para que pueda pasar de página. #}
+    {% set junto_a_imagen = lineas|length if texto|length <= 300 else 1 %}
+    {% set texto_lateral %}
+    <td class="lectura-lado-texto" width="{{ 100 - actividad.imagen_lado_porcentaje }}%" style="border-left: 2.25pt solid {{ actividad.color }}; background-color: {{ actividad.fondo }};">
+        {% for linea in lineas[:junto_a_imagen] %}<p class="lectura">{{ linea }}</p>{% endfor %}
+    </td>
+    {% endset %}
+    {% set dibujo_lateral %}
+    <td class="lectura-lado-imagen" width="{{ actividad.imagen_lado_porcentaje }}%" style="padding-top: {{ actividad.imagen_lado_y }}pt; padding-left: {{ [actividad.imagen_lado_x, 0]|max }}pt; padding-right: {{ [-actividad.imagen_lado_x, 0]|max }}pt;">
+        {{ dibujo(actividad.imagen) }}
+    </td>
+    {% endset %}
+    <table class="lectura-lado" cellpadding="0" cellspacing="0"><tr>
+        {% if actividad.imagen_posicion == 'izquierda' %}
+        {{ dibujo_lateral }}{{ texto_lateral }}
+        {% else %}
+        {{ texto_lateral }}{{ dibujo_lateral }}
+        {% endif %}
+    </tr></table>
+    {{ texto_de_actividad(lineas[junto_a_imagen:], actividad) }}
+{% endif %}
+{% endmacro %}
+
+{% macro fichas(textos, ancho, fondo) %}
+{% for fila in filas_fichas(textos, ancho, escala) %}
+<table class="fichas" width="100%">
+    <tr>
+        {% for texto, medida in fila %}
+        <td class="silaba" width="{{ medida }}pt" style="background-color: {{ fondo }};">{{ texto|cortar_palabras }}</td>
+        <td width="4pt">&nbsp;</td>
+        {% endfor %}
+        <td>&nbsp;</td>
+    </tr>
+</table>
+{% endfor %}
+{% endmacro %}
+
+{% macro caja_orden(fichas_orden, apoyo, ilustracion, fondo) %}
+<table class="orden" width="100%">
+    <tr>
+        <td width="{{ '65%' if apoyo or ilustracion else '100%' }}">
+            {{ fichas(fichas_orden, 274 if apoyo or ilustracion else 415, fondo) }}
+            <table width="100%"><tr><td class="respuesta">&nbsp;</td></tr></table>
+        </td>
+        {% if apoyo or ilustracion %}
+        <td width="3%">&nbsp;</td>
+        <td class="orden-pista" width="32%" style="background-color: {{ fondo }};">
+            {% if ilustracion %}{{ dibujo_posicionado(ilustracion, ancho_actividad * 0.32 - 10) }}{% endif %}
+            {% if apoyo %}<p class="apoyo">{{ apoyo|cortar_palabras }}</p>{% endif %}
+        </td>
+        {% endif %}
+    </tr>
+</table>
+{% endmacro %}
+
+{% macro enlace(izquierda, derecha, imagen=none) %}
+<table class="enlace" width="100%">
+    <tr>
+        <td class="opcion" width="31%">{{ izquierda|cortar_palabras }}</td>
+        <td class="punto" width="6%">&bull;</td>
+        <td width="26%">&nbsp;</td>
+        <td class="punto" width="6%">&bull;</td>
+        <td class="opcion" width="31%">
+            {% if imagen %}{{ dibujo_posicionado(imagen, ancho_actividad * 0.31 - 10) }}{% endif %}
+            {% if derecha %}<p class="apoyo">{{ derecha|cortar_palabras }}</p>{% elif not imagen %}&nbsp;{% endif %}
+        </td>
+    </tr>
+</table>
+{% endmacro %}
+
+<body>
+    <h1>{{ material['titulo']|cortar_palabras }}</h1>
+    <p class="grado">{{ material['grado']|cortar_palabras }}</p>
+    <table class="alumno">
+        <tr>
+            <td width="13%">Nombre:</td>
+            <td class="linea" width="50%">&nbsp;</td>
+            <td width="3%"></td>
+            <td width="10%">Fecha:</td>
+            <td class="linea" width="24%">&nbsp;</td>
+        </tr>
+    </table>
+
+    {% for actividad in actividades %}
+    <div class="actividad{{ ' actividad-corta' if actividad.mantener_junta }}">
+        <table class="cabecera">
+            <tr>
+                <td class="numero" style="border-top-color: {{ actividad.color }}; background-color: {{ actividad.fondo }}; color: {{ actividad.color }};">{{ actividad.posicion }}</td>
+                <td class="titulo" style="border-top-color: {{ actividad.color }};">{{ actividad.titulo|cortar_palabras }}</td>
+            </tr>
+        </table>
+        {% if actividad.consigna %}
+        <p class="consigna">{{ actividad.consigna|cortar_palabras }}</p>
+        {% endif %}
+
+        {% if actividad.imagen and actividad.imagen_posicion == 'arriba' %}
+        <p class="imagen-principal"{% if actividad.imagen.izquierda is defined or actividad.imagen_y %} style="{% if actividad.imagen.izquierda is defined %}text-align: left; padding-left: {{ actividad.imagen.izquierda }}pt;{% endif %}{% if actividad.imagen_y %} padding-top: {{ actividad.imagen_y }}pt;{% endif %}"{% endif %}>{{ dibujo(actividad.imagen) }}</p>
+        {% elif actividad.imagen_externa %}
+        <p class="nota">No se pudo incluir la ilustración en el PDF.</p>
+        {% endif %}
+
+        {% if actividad.tipo == 'lectura_breve' %}
+        {{ lectura_de_actividad(actividad) }}
+
+        {% elif actividad.tipo == 'seleccion_multiple' %}
+        {{ lectura_de_actividad(actividad) }}
+        {% for pregunta in actividad.contenido.preguntas %}
+        <div class="ejercicio">
+            <p class="pregunta">{{ loop.index }}. {{ pregunta.pregunta|cortar_palabras }}</p>
+            <table class="opciones">
+                {% for opcion in pregunta.opciones %}
+                <tr>
+                    <td width="4%"></td>
+                    <td class="casilla" width="3%">&nbsp;</td>
+                    <td width="2%"></td>
+                    <td class="opcion-respuesta" width="91%" style="background-color: {{ actividad.fondo }};">{{ opcion|cortar_palabras }}</td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="font-size: {{ (4 * escala)|round(1) }}pt;">&nbsp;</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% endfor %}
+
+        {% elif actividad.tipo == 'identificacion_texto' %}
+        {{ fichas(actividad.contenido.objetivos, 415, actividad.fondo) }}
+        {{ lectura_de_actividad(actividad) }}
+
+        {% elif actividad.tipo == 'ordenar_silabas' %}
+        {% for ejercicio in actividad.ejercicios %}
+        {{ caja_orden(ejercicio.silabas, ejercicio.pista, ejercicio.dibujo, actividad.fondo) }}
+        {% endfor %}
+
+        {% elif actividad.tipo == 'palabra_imagen' %}
+        {% for par in actividad.contenido.pares %}
+        {% set opcion = actividad.opciones_enlace[loop.index0]|default({}) %}
+        {{ enlace(par.palabra, opcion.pista|default(''), opcion.imagen|default(none)) }}
+        {% endfor %}
+
+        {% elif actividad.tipo == 'verdadero_falso' %}
+        {{ lectura_de_actividad(actividad) }}
+        {% for afirmacion in actividad.contenido.afirmaciones %}
+        <table class="vf">
+            <tr>
+                <td width="76%" class="vf-texto">{{ loop.index }}. {{
+                    afirmacion.texto|cortar_palabras }}</td>
+                <td width="9%" class="caja">V</td>
+                <td width="3%"></td>
+                <td width="9%" class="caja">F</td>
+                <td width="3%"></td>
+            </tr>
+        </table>
+        {% endfor %}
+
+        {% elif actividad.tipo == 'respuesta_corta' %}
+        {{ lectura_de_actividad(actividad) }}
+        {% for pregunta in actividad.contenido.preguntas %}
+        <div class="ejercicio">
+            <p class="pregunta">{{ loop.index }}. {{ pregunta.pregunta|cortar_palabras }}</p>
+            {% for _ in range(actividad.configuracion.lineas or 1) %}
+            <table>
+                <tr>
+                    <td class="respuesta">&nbsp;</td>
+                </tr>
+            </table>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        {% elif actividad.tipo == 'ordenar_palabras' %}
+        {% for ejercicio in actividad.contenido.ejercicios %}
+        {{ caja_orden(ejercicio.palabras, none, none, actividad.fondo) }}
+        {% endfor %}
+
+        {% elif actividad.tipo == 'sopa_letras' %}
+        {{ fichas(actividad.contenido.palabras, 415, actividad.fondo) }}
+        {% if actividad.contenido.cuadricula %}
+        {% set lado_sopa = [26 * escala, 430 / actividad.contenido.cuadricula[0]|length]|min %}
+        <table class="sopa" align="center" width="{{ (actividad.contenido.cuadricula[0]|length * lado_sopa)|round }}pt">
+            {% for fila in actividad.contenido.cuadricula %}
+            <tr>{% for letra in fila %}<td width="{{ lado_sopa|round(1) }}pt">{{ letra }}</td>{% endfor %}</tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <table class="vacio">
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+        </table>
+        {% endif %}
+
+        {% elif actividad.tipo == 'crucigrama' %}
+        {% if actividad.celdas %}
+        {# Casillas grandes para escribir, pero sin salirse del ancho de la hoja. #}
+        {% set lado = [30 * escala, 430 / actividad.contenido.columnas]|min %}
+        <table class="crucigrama" align="center" width="{{ (actividad.contenido.columnas * lado)|round }}pt">
+            {% for fila in actividad.celdas %}
+            <tr>{% for celda in fila %}<td{% if celda %} class="casilla-cruci" {% endif %}
+                    width="{{ lado|round(1) }}pt" style="height: {{ lado|round(1) }}pt;">
+                    {% if celda and celda.numero %}{{ celda.numero }}{% else %}&nbsp;{% endif %}
+                </td>{% endfor %}</tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <table class="vacio">
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+        </table>
+        {% endif %}
+        {% for titulo, flecha, pistas in actividad.pistas if pistas %}
+        <p class="pregunta">{{ titulo }} <span class="flecha">{{ flecha }}</span></p>
+        {% set cantidad = 2 if pistas|selectattr('pista')|list else 4 %}
+        {% for grupo in pistas|batch(cantidad) %}
+        <table class="pistas" width="100%">
+            <tr>
+                {% for pista in grupo %}
+                <td class="pista-ejercicio" width="{{ (100 / cantidad)|round }}%">
+                    <b>{{ pista.numero }}.</b><br>
+                    {% if pista.imagen %}{{ dibujo_posicionado(pista.imagen, ancho_actividad / cantidad - 8) }}<br>{% endif %}
+                    {% if pista.pista %}{{ pista.pista|cortar_palabras }}<br>
+                    {% elif not pista.imagen and pista.inicial %}Empieza con {{ pista.inicial }}<br>{% endif %}
+                    <span class="nota">{{ pista.letras }} {{ 'letra' if pista.letras == 1 else 'letras' }}</span>
+                </td>
+                {% endfor %}
+                {% for _ in range(cantidad - grupo|length) %}<td width="{{ (100 / cantidad)|round }}%">&nbsp;</td>{% endfor %}
+            </tr>
+        </table>
+        {% endfor %}
+        {% endfor %}
+
+        {% elif actividad.tipo == 'caligrafia' %}
+        <p class="trazo modelo">{{ actividad.contenido.modelo }}</p>
+        {% for _ in range(actividad.configuracion.repasar or 0) %}
+        <p class="trazo repaso">{{ actividad.contenido.modelo }}</p>
+        {% endfor %}
+        {% for _ in range(actividad.configuracion.libres or 0) %}
+        <p class="trazo">&nbsp;</p>
+        {% endfor %}
+
+        {% elif actividad.tipo == 'operaciones' %}
+        {% set vertical = actividad.configuracion.disposicion == 'vertical' %}
+        <table class="operaciones">
+            {% for fila in actividad.operaciones|batch(4 if vertical else 2) %}
+            <tr>
+                {% for op in fila %}
+                <td width="{{ '25%' if vertical else '50%' }}">
+                    {% if vertical %}
+                    <table width="70pt" align="center">
+                        <tr>
+                            <td class="numero-op">{{ op.a if op.a is not none else '___' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="numero-op linea">{{ op.signo }} {{ op.b if op.b is not none else '___' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="numero-op">&nbsp;</td>
+                        </tr>
+                    </table>
+                    {% else %}
+                    {{ op.a if op.a is not none else '___' }} {{ op.signo }} {{ op.b if op.b is not none else '___' }} =
+                    ______
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% elif actividad.tipo == 'conteo_numeros' %}
+        {% set modo = actividad.configuracion.modo %}
+        {% for item in actividad.numeros %}
+        <table class="conteo">
+            <tr>
+                <td width="5%"><span class="indice">{{ loop.index }}.</span></td>
+                {% if modo == 'contar' %}
+                <td width="77%">
+                    {% if item.figuras %}
+                    {% for fila in item.figuras %}
+                    <table class="figuras-ajustadas" width="100%">
+                        <tr>
+                            {% for figura in fila %}
+                            <td width="{{ figura.celda }}pt">{{ dibujo_posicionado(figura, figura.celda - 4) }}</td>
+                            {% endfor %}
+                            <td>&nbsp;</td>
+                        </tr>
+                    </table>
+                    {% endfor %}
+                    {% elif actividad.figura %}
+                    {% for fila in range(item.numero or 0)|batch(actividad.figuras_por_fila) %}
+                        {% if not loop.first %}<br>{% endif %}
+                        {% for _ in fila %}{{ dibujo(actividad.figura) }} {% endfor %}
+                    {% endfor %}
+                    {% endif %}
+                </td>
+                <td width="3%"></td>
+                <td width="15%"><table><tr><td class="caja casilla-numero">&nbsp;</td></tr></table></td>
+                {% elif modo == 'a_letras' %}
+                <td width="20%"><span class="cifra">{{ item.numero if item.numero is not none }}</span></td>
+                <td width="75%" class="linea-escribir">&nbsp;</td>
+                {% else %}
+                <td width="62%"><span class="en-letras">{{ item.letras }}</span></td>
+                <td width="18%"></td>
+                <td width="15%" class="caja casilla-numero">&nbsp;</td>
+                {% endif %}
+            </tr>
+        </table>
+        {% endfor %}
+
+        {% elif actividad.tipo == 'completar_palabras' %}
+        {{ fichas(actividad.configuracion.silabas_objetivo, 415, actividad.fondo) }}
+        {% set cantidad = actividad.columnas_completar %}
+        {% set ancho = ((100 - (cantidad - 1) * 1.5) / cantidad)|round(2) %}
+        {% for grupo in actividad.palabras|batch(cantidad, false) %}
+        <table class="completar" width="100%">
+            <tr>
+                {% for palabra in grupo %}
+                {% if not loop.first %}<td width="1.5%">&nbsp;</td>{% endif %}
+                {% if palabra %}
+                <td class="completar-ejercicio" width="{{ ancho }}%">
+                    {% if palabra.imagen %}{{ dibujo_posicionado(palabra.imagen, ancho_actividad * ancho / 100 - 8) }}{% endif %}
+                    {% if palabra.pista %}<p class="apoyo">{{ palabra.pista|cortar_palabras }}</p>{% endif %}
+                    <p class="palabra-incompleta">{{ palabra.prefijo|cortar_palabras }}<span class="hueco">{{ palabra.hueco }}</span>{{ palabra.sufijo|cortar_palabras }}</p>
+                </td>
+                {% else %}<td width="{{ ancho }}%">&nbsp;</td>{% endif %}
+                {% endfor %}
+            </tr>
+        </table>
+        {% endfor %}
+
+        {% elif actividad.tipo == 'asociacion' %}
+        {% for izquierda, derecha in actividad.filas %}
+        {{ enlace(izquierda, derecha) }}
+        {% endfor %}
+
+        {% elif actividad.tipo == 'lectura_identificacion' %}
+        {{ fichas(actividad.configuracion.silabas_objetivo, 415, actividad.fondo) }}
+        {{ texto_de_actividad(parrafos_pdf(actividad.contenido.texto), actividad) }}
+        {% endif %}
+    </div>
+    {% endfor %}
+</body>
+
+</html>

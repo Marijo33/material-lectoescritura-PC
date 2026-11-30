@@ -1,0 +1,792 @@
+:root{--texto:var(--tinta);
+    --secundario:var(--tinta-suave);
+    --borde:var(--linea);
+    --principal:var(--azul);
+    --principal-hover:var(--azul-oscuro)}
+
+*{box-sizing:border-box}
+body{margin:0;
+    background:var(--fondo);
+    color:var(--texto);
+    font-family:var(--letra);
+    font-size:14px;
+    line-height:1.4}
+a{color:#075576;
+    text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:9px 15px;
+    border:1px solid #d4dce4;
+    border-radius:6px;
+    background:white;
+    color:#223853;
+    cursor:pointer}
+button:hover{background:var(--azul-claro)}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid var(--principal);
+    outline-offset:3px}
+.icon{width:20px;
+    height:20px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    flex-shrink:0}
+[hidden]{display:none!important}
+
+.app-header{height:51px;
+    padding:0 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#fff;
+    border-bottom:1px solid var(--borde)}
+.brand{display:flex;
+    align-items:center;
+    gap:18px;
+    color:var(--texto);
+    font-size:20px;
+    font-weight:600}
+.brand .icon{width:34px;
+    height:34px;
+    color:#0c3445}
+.app-header nav{display:flex;
+    gap:28px;
+    align-items:center}
+.account{display:grid;
+    place-items:center;
+    background:#2e73cc;
+    border:1px solid #1d5db3;
+    box-shadow:0 1px 3px #ccd7e4;
+    border-radius:50%;
+    width:36px;
+    height:36px;
+    color:white}
+
+.document-toolbar{height:66px;
+    display:flex;
+    align-items:center;
+    gap:24px;
+    padding:0 28px;
+    background:#fff;
+    border-bottom:1px solid var(--borde);
+    box-shadow:0 2px 5px #15263b06}
+.back-button{display:grid;
+    place-items:center;
+    width:38px;
+    height:38px;
+    border-radius:8px;
+    color:#223853}
+.document-toolbar h1{font-size:20px;
+    margin:0;
+    font-weight:700}
+.status-badge{padding:2px 10px;
+    border-radius:15px;
+    background:#e9edf1;
+    color:#24354c;
+    font-size:13px}
+.document-actions{display:flex;
+    gap:13px;
+    margin-left:auto}
+.document-actions button{height:40px;
+    min-width:100px}
+.document-actions .boton-principal{background:var(--principal);
+    border-color:var(--azul-oscuro);
+    color:white;
+    min-width:138px}
+.barra-editor{padding:10px 28px;
+    background:white;
+    display:flex;
+    align-items:center;
+    gap:28px}
+.barra-editor label{display:flex;
+    align-items:center;
+    gap:6px}
+#mensaje-editor{position:fixed;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:10;
+    margin:0;
+    padding:7px 14px;
+    border-radius:6px;
+    background:#fff;
+    box-shadow:0 2px 12px #15263b20;
+    color:var(--secundario);
+    font-size:13px}
+#mensaje-editor:empty{display:none}
+
+.editor{display:grid;
+    grid-template-columns:24.4% minmax(0,1fr) 24.4%;
+    min-height:calc(100vh - 117px);
+    align-items:stretch}
+.panel{background:white;
+    padding:18px 27px;
+    min-width:0}
+.catalog-panel{border-right:1px solid var(--borde)}
+.settings-panel{border-left:1px solid var(--borde);
+    padding:18px 21px}
+.panel h2{font-size:23px;
+    line-height:1.2;
+    margin:0 0 7px;
+    letter-spacing:-.5px}
+.panel-subtitle{margin:0 0 18px;
+    color:var(--secundario);
+    font-size:17px}
+.catalog-card{width:100%;
+    min-height:77px;
+    padding:10px;
+    display:flex;
+    gap:12px;
+    justify-content:flex-start;
+    text-align:left;
+    margin-bottom:11px;
+    border-color:#e4e9ee;
+    border-radius:7px}
+.catalog-icon{display:grid;
+    place-items:center;
+    flex-shrink:0;
+    width:54px;
+    height:54px;
+    border:1px solid #e6ebef;
+    border-radius:8px;
+    background:#f9fbfc;
+    color:#065b99}
+.catalog-icon .icon{width:38px;
+    height:38px}
+.catalog-copy{flex:1}
+.catalog-copy strong{display:block;
+    font-size:16px;
+    font-weight:500;
+    color:#10182d}
+.catalog-copy small{display:block;
+    color:var(--secundario);
+    font-size:13px;
+    line-height:1.45;
+    margin-top:3px}
+.add-icon{display:grid;
+    place-items:center;
+    width:31px;
+    height:31px;
+    flex-shrink:0;
+    background:var(--azul-claro);
+    color:var(--azul);
+    border-radius:50%;
+    font-size:27px;
+    font-weight:400}
+.unavailable{cursor:not-allowed}
+.workspace{min-width:0;
+    padding:24px 20px 30px;
+    overflow:auto}
+.vista-editor, .vista-editor :is(.workspace, .settings-panel) { overflow-anchor: none; }
+.worksheet{width:100%;
+    min-height:821px;
+    margin:0 auto;
+    background:white;
+    box-shadow:0 2px 12px #203a5220;
+    border:1px solid #e1e6eb;
+    font-family:var(--letra)}
+.worksheet-heading{text-align:center;
+    margin-bottom:22px}
+.worksheet-heading h2{
+    line-height:1.25;
+    margin:4px 0 0;
+    font-weight:700;
+}
+.worksheet-heading p{
+    margin:0;
+}
+.student-name{
+    display:flex;
+    align-items:baseline;
+    margin:22px 5px 20px}
+.student-name span{display:inline-block;
+    border-bottom:1.5px solid #1e2b41}
+.actividad{position:relative;
+    margin:0 0 19px;
+    padding:14px 16px 17px;
+    border:2px solid #e0e6ec;
+    box-shadow:0 3px 7px #19324a06;
+    cursor:pointer}
+.actividad h3{
+    margin:0 0 16px;
+    line-height:1.3}
+.actividad>p{font-size:18px;
+    margin:0 4px 12px}
+.actividad .solo-editor{display:none}
+.block-actions{position:absolute;
+    right:7px;
+    top:7px;
+    display:flex;
+    border-radius:7px;
+    box-shadow:0 3px 12px #15263b12;
+    background:white;
+    font-family:var(--letra)}
+.block-actions button{padding:7px;
+    border-radius:0;
+    border-color:#e7edf1}
+.block-actions .icon{width:18px;
+    height:18px}
+.actividad:not(.seleccionada) .block-actions{display:none}
+.actividad.seleccionada h3{padding-right:170px}
+.texto-lectura{white-space:pre-wrap;
+    font-size:23px;
+    line-height:1.75;
+    margin:10px 4px}
+.actividad ol{padding-left:42px;
+    margin:12px 0 0}
+.actividad li{font-size:27px;
+    line-height:1.6;
+    padding-left:7px;
+    margin:2px 0}
+.syllable-bank{background:#f0f3f6;
+    border-radius:12px;
+    text-align:center;
+    padding:1px 12px;
+    font-size:25px;
+    margin:10px 5px;
+    letter-spacing:2px;
+    width:fit-content}
+.columnas-asociacion{display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px}
+.columnas-asociacion p{padding:10px;
+    border:1px solid var(--borde);
+    border-radius:6px;
+    text-align:center;
+    font-size:24px}
+.add-activity{width:100%;
+    height:59px;
+    margin-top:7px;
+    border:1.5px dashed #abc9d5;
+    color:var(--azul);
+    font-family:var(--letra);
+    font-size:16px}
+.add-activity .icon{width:24px;height:24px}
+.add-icon .icon{width:16px;height:16px}
+
+.activity-summary{display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:13px}
+.activity-summary strong{font-size:16px;
+    display:block}
+.activity-summary small{display:block;
+    font-size:12px;
+    color:var(--secundario)}
+fieldset{border:0;
+    margin:0;
+    padding:0;
+    min-width:0}
+legend{font-size:18px;
+    font-weight:700;
+    margin-bottom:5px}
+fieldset p{margin:0 0 17px}
+.panel label{display:block;
+    font-size:14px;
+    margin:0 0 4px}
+.panel input,.panel textarea,.panel select{width:100%;
+    border:1px solid #d1dae4;
+    border-radius:6px;
+    background:#fff;
+    padding:8px 11px;
+    color:#10182d;
+    box-shadow:inset 0 1px 2px #21344703}
+.panel textarea{resize:vertical;
+    min-height:37px}
+.panel input:focus,.panel textarea:focus,.panel select:focus{outline:2px solid #2f55c940;
+    border-color:var(--principal)}
+.panel h3{font-size:16px;
+    margin:22px 0 10px}
+#cantidad-ejercicios{max-width:152px}
+.word-row{display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 25px;
+    gap:7px;
+    margin-bottom:8px}
+.word-row button{padding:3px;
+    border:0;
+    color:#314763}
+.word-row .icon{width:17px}
+.add-word{padding:7px 14px;
+    color:var(--azul)}
+.advanced-words{margin:12px 0;
+    color:#536681;
+    font-size:12px}
+.advanced-words textarea{margin-top:8px}
+#panel-ia{margin-top:20px;
+    background:#f3edff;
+    border-radius:7px;
+    padding:13px 14px;
+    color:#453597}
+#panel-ia h3{margin:0;
+    font-size:15px;
+    color:#5939d0}
+#panel-ia h3 span{font-size:24px;
+    vertical-align:middle;
+    margin-right:5px}
+#panel-ia h3 small{font-weight:400;
+    font-size:13px}
+.ia-description{font-size:12px;
+    margin:1px 0 12px 32px}
+.ia-note{font-size:11px;
+    color:#7a729b}
+#panel-ia label{color:#131b35}
+#panel-ia textarea{border-color:#c7b9f0}
+#panel-ia>p{margin:8px 0}
+#generar-ia{width:100%;
+    color:white;
+    background:#7452ce;
+    border-color:#6845c3;
+    font-size:13px}
+#ia-estado:empty{display:none}
+#generar-ia:disabled{opacity:.6;cursor:not-allowed}
+#ia-vista{overflow-wrap:anywhere;
+    font-size:12px;
+    background:white;
+    border:1px solid #c7b9f0;
+    border-radius:6px;
+    padding:10px;
+    margin-bottom:8px;
+    color:#131b35}
+#ia-vista p{margin:4px 0}
+#ia-vista .texto-lectura{white-space:pre-wrap}
+.ia-parametros{display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:8px}
+.ia-parametros label{display:block}
+.ia-parametros label:first-child,
+.ia-parametros label:last-child{grid-column:1 / -1}
+.ia-parametros input,.ia-parametros select,.ia-parametros textarea{margin-top:4px;font-weight:normal}
+#ia-propuesta button{margin-top:4px}
+.marca-subrayar{text-decoration:underline;
+    text-decoration-thickness:2px;
+    text-underline-offset:4px}
+.marca-encerrar{outline:2px solid var(--principal);
+    border-radius:40%}
+.marca-pintar{background:#fff275}
+.modo-vista .catalog-panel,.modo-vista .settings-panel{display:none}
+.modo-vista .editor{display:block}
+.modo-vista .workspace{padding-top:24px}
+.modo-vista .block-actions,.modo-vista .add-activity{display:none}
+
+@media(min-width:1500px){.workspace{padding-top:24px}
+.catalog-card{min-height:77px}
+.worksheet{max-width:606px}
+.editor{grid-template-columns:24.4% minmax(0,1fr) 24.4%}
+}
+
+@media(max-width:1200px){.editor{grid-template-columns:250px minmax(0,1fr) 290px}
+.panel{padding:18px 15px}
+.catalog-icon{width:43px;
+    height:48px}
+.catalog-copy strong{font-size:14px}
+.catalog-copy small{font-size:12px}
+.catalog-card{gap:8px}
+.workspace{padding:20px 15px}
+.worksheet{padding:24px}
+.worksheet-heading h2{font-size:28px}
+.actividad h3{font-size:22px}
+.document-toolbar{gap:14px}
+.document-actions{gap:7px}
+.document-actions button{min-width:0;
+    padding:8px 10px}
+}
+
+@media(max-width:950px){.editor{grid-template-columns:230px minmax(0,1fr)}
+.settings-panel{grid-column:1/-1;
+    border-top:1px solid var(--borde)}
+.document-toolbar{flex-wrap:wrap;
+    height:auto;
+    min-height:66px;
+    padding:12px 18px}
+.document-actions{width:100%;
+    justify-content:flex-end}
+.catalog-card{flex-wrap:wrap}
+.catalog-copy{min-width:90px}
+.panel-subtitle{font-size:14px}
+.brand{font-size:16px}
+.app-header{padding:0 18px}
+.app-header nav{gap:12px}
+}
+
+@media(max-width:600px){.editor{display:flex;
+    flex-direction:column}
+.catalog-panel{order:1}
+.settings-panel{order:2}
+.workspace{padding:15px 8px}
+.worksheet{padding:22px 17px;
+    min-height:600px}
+.app-header nav>a:first-child{display:none}
+.brand{font-size:14px;
+    gap:8px}
+.brand .icon{width:28px}
+.document-toolbar h1{font-size:16px}
+.document-toolbar{gap:9px}
+.status-badge{font-size:11px}
+.document-actions{gap:5px;
+    justify-content:space-between}
+.document-actions button{font-size:12px;
+    padding:8px}
+.document-actions .boton-principal{min-width:0}
+.worksheet-heading h2{font-size:27px}
+.worksheet-heading p{font-size:20px}
+.student-name{font-size:19px}
+.catalog-card{flex-wrap:nowrap}
+.actividad h3{font-size:22px}
+.barra-editor{flex-wrap:wrap;
+    gap:12px}
+.texto-lectura{font-size:21px}
+}
+
+@media print{@page{size:A4;
+    margin:12mm}
+body{background:white}
+.no-imprimir,.app-header,.document-toolbar,.catalog-panel,.settings-panel,.block-actions,.solo-editor{display:none!important}
+.editor{display:block;
+    min-height:0}
+.workspace{padding:0;
+    overflow:visible}
+.worksheet{max-width:none;
+    width:100%;
+    min-height:0;
+    padding:0;
+    border:0;
+    box-shadow:none}
+.actividad{break-inside:avoid;
+    box-shadow:none;
+    cursor:default}
+.actividad.seleccionada h3{padding-right:0}
+}
+
+
+.actividad > p:empty{display:none}
+.title-options{margin-top:10px;font-size:12px;color:#536681}
+.title-options p{margin-top:10px}
+@media(min-width:951px){.editor{height:calc(100vh - 117px);min-height:0}.panel,.workspace{overflow-y:auto}.catalog-card{min-height:77px}}
+/* Tipografía compacta de los paneles laterales. La ficha central conserva sus tamaños. */
+.settings-panel input, .settings-panel textarea, .settings-panel select,
+.settings-panel button { font-size: 13px; }
+.settings-panel #panel-ia h3 { font-size: 14px; }
+.settings-panel #panel-ia h3 small { font-size: 12px; }
+.settings-panel .ia-description { font-size: 11px; }
+.settings-panel #generar-ia { font-size: 12px; }
+.catalog-status {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: #edf1f5;
+    color: #607086;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.catalog-panel .unavailable:hover { background: white; }
+/* Laterales compactos; se conservan las fuentes y tamaños de la ficha. */
+.catalog-panel, .settings-panel { padding: 14px 16px; font-size: 12px; }
+.catalog-panel h2 { font-size: 18px; margin-bottom: 6px; }
+.settings-panel h2 { font-size: 17px; margin-bottom: 12px; }
+.catalog-panel .panel-subtitle { font-size: 12px; margin-bottom: 14px; }
+.catalog-panel .catalog-card { min-height: 64px; padding: 8px; gap: 9px; margin-bottom: 8px; }
+.catalog-panel .catalog-copy strong { font-size: 13px; line-height: 1.3; }
+.catalog-panel .catalog-copy small { font-size: 11px; line-height: 1.35; }
+.catalog-panel .catalog-icon, .settings-panel .catalog-icon { width: 42px; height: 42px; }
+.catalog-panel .catalog-icon .icon, .settings-panel .catalog-icon .icon { width: 29px; height: 29px; }
+.catalog-panel .add-icon { width: 26px; height: 26px; font-size: 22px; }
+.catalog-panel .catalog-status { font-size: 10px; margin-top: 4px; }
+.settings-panel .activity-summary { gap: 9px; margin-bottom: 12px; }
+.settings-panel .activity-summary strong { font-size: 13px; }
+.settings-panel .activity-summary small { font-size: 11px; }
+.settings-panel legend { font-size: 15px; }
+.settings-panel label { font-size: 12px; }
+.settings-panel input, .settings-panel textarea, .settings-panel select { padding: 7px 9px; font-size: 12px; }
+.settings-panel button { padding: 7px 10px; gap: 6px; font-size: 12px; }
+.settings-panel h3 { font-size: 14px; margin: 14px 0 8px; }
+.settings-panel .new-field { margin-bottom: 10px; }
+.settings-panel .item-editor { margin: 12px 0; padding: 9px; }
+.settings-panel .item-editor h3 { margin: 0 0 9px; }
+.settings-panel .image-editor { margin: 10px 0; padding: 8px; }
+.settings-panel .image-preview .activity-image { margin: 4px 0 8px; }
+.settings-panel .image-preview .activity-image img { max-height: 80px; }
+.settings-panel .image-options summary { cursor: pointer; color: var(--azul); font-size: 12px; }
+.settings-panel .image-options[open] summary { margin-bottom: 9px; }
+.settings-panel .image-position { margin-top: 8px; }
+.settings-panel .field-help { font-size: 11px; margin: 7px 0 10px; }
+.settings-panel .list-editor h3 { font-size: 12px; font-weight: 600; margin: 8px 0; }
+.settings-panel .list-field { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 6px; align-items: center; }
+.settings-panel .list-field .new-field { margin-bottom: 7px; }
+.settings-panel .list-field label { font-size: 11px; }
+.settings-panel .list-field button { padding: 4px; }
+.settings-panel .option-edit-row { grid-template-columns: 17px minmax(0,1fr) 24px; gap: 6px; }
+.settings-panel .option-edit-row input[type=radio] { width: 16px; height: 16px; padding: 0; accent-color: var(--principal); cursor: pointer; }
+.settings-panel .option-edit-row > button { padding: 4px; }
+.settings-panel .word-example { margin: 9px 0; font-size: 12px; color: var(--azul); overflow-wrap: anywhere; }
+.settings-panel .field-error { color: #ad3939; }
+.settings-panel .teacher-reading-preview { padding: 10px; background: #f8fafc; border: 1px solid #dce3e9; border-radius: 6px; white-space: pre-wrap; line-height: 2; font-size: 14px; margin-bottom: 10px; }
+.settings-panel .teacher-answer-token { display: inline; padding: 1px; border: 1px solid transparent; border-radius: 3px; background: white; font: inherit; color: #304b64; }
+.settings-panel .teacher-answer-token.chosen { background: var(--azul-claro); border-color: #99cfca; }
+.settings-panel .title-options { margin-top: 14px; }
+.settings-panel .title-options p { margin-bottom: 10px; }
+.settings-panel .save-activity-row { margin: 12px 0 0; }
+.settings-panel .save-activity-row .boton-principal { width: 100%; background: var(--principal); border-color: var(--principal); color: white; }
+.settings-panel .save-activity-row .boton-principal:hover { background: var(--azul-oscuro); }
+.settings-panel #panel-ia { padding: 10px; margin-top: 15px; }
+@media (min-width: 951px) {
+    .editor { grid-template-columns: minmax(230px, 25%) minmax(0, 1fr) minmax(260px, 23%); }
+}
+
+/* Presentación: la pantalla completa contiene exclusivamente el documento. */
+.modo-presentacion .app-header,
+.modo-presentacion .document-toolbar,
+.modo-presentacion .barra-editor,
+.modo-presentacion .catalog-panel,
+.modo-presentacion .settings-panel,
+.modo-presentacion #mensaje-editor { display: none !important; }
+.modo-presentacion .editor { display: block; height: 100vh; }
+.modo-presentacion { overflow: hidden; }
+.modo-presentacion .actividad { cursor: default; }
+.modo-presentacion .actividad.seleccionada h3 { padding-right: 0; }
+#documento-central:fullscreen {
+    width: 100%;
+    height: 100%;
+    padding: 24px 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+    scroll-padding: 1rem 0 7rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--fondo-app);
+}
+@media (pointer: coarse), (max-width: 600px) {
+    #documento-central:fullscreen .actividad :is(input, textarea) { font-size: 20px; }
+}
+#documento-central:fullscreen::backdrop { background: var(--fondo-app); }
+#dialogo-material{border:1px solid var(--borde);
+    border-radius:10px;
+    padding:22px 26px;
+    width:min(420px, 92vw)}
+#dialogo-material::backdrop{background:#15263b55}
+#dialogo-material h2{margin:0 0 12px;
+    font-size:18px}
+#dialogo-material label{display:block;
+    margin-bottom:4px}
+#dialogo-material input{width:100%;
+    padding:8px 10px;
+    border:1px solid #cfd8e1;
+    border-radius:6px}
+#dialogo-material .boton-principal{background:var(--principal);
+    border-color:var(--azul-oscuro);
+    color:white}
+#mensaje-material:empty{display:none}
+.dialog-actions{display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:14px}
+
+/* Tema: color por familia, ficha y panel de configuración. */
+.solo-lectores{position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap}
+
+.catalog-panel .catalog-card[data-familia]{border-left:4px solid var(--familia)}
+.catalog-card[data-familia] .catalog-icon{background:var(--familia-fondo);
+    border-color:transparent;
+    color:var(--familia)}
+.catalog-card[data-familia] .add-icon{background:var(--familia-fondo);
+    color:var(--familia)}
+.catalog-panel .catalog-card[data-familia]:not(:disabled):hover{background:var(--familia-fondo)}
+
+.worksheet{
+    padding:var(--relleno);
+    border-radius:6px}
+.worksheet-heading h2{font-size:34px;
+    letter-spacing:0;
+    color:var(--tinta)}
+.worksheet-heading p{font-size:18px;
+    font-weight:400;
+    color:var(--tinta-suave)}
+.student-name{gap:28px;
+    font-size:19px}
+.student-name p{display:flex;
+    align-items:baseline;
+    gap:8px;
+    flex:1;
+    margin:0}
+.student-name .fecha{flex:0 0 36%}
+.student-name span{flex:1;
+    width:auto}
+
+.actividad{border-radius:12px;
+    border-color:var(--linea)}
+.actividad h3{display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:24px}
+.numero-actividad{display:inline-grid;
+    place-items:center;
+    flex-shrink:0;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:var(--familia);
+    color:white;
+    font-size:20px;
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact}
+.actividad.seleccionada{border-color:var(--familia);
+    box-shadow:0 0 0 4px var(--familia-fondo)}
+.actividad .new-activity-content .syllable-chip{background:var(--familia-fondo);
+    border-color:transparent}
+
+.settings-panel[data-tipo] .activity-summary{padding:10px;
+    border-left:4px solid var(--familia);
+    border-radius:10px;
+    background:var(--familia-fondo)}
+.settings-panel[data-tipo] .catalog-icon{background:white;
+    border-color:transparent;
+    color:var(--familia)}
+.pasos-actividad{margin:0 0 16px;
+    padding:10px 12px 10px 30px;
+    border-radius:10px;
+    background:#f7f8fc;
+    color:var(--tinta)}
+.pasos-actividad li{margin:3px 0;
+    padding-left:2px}
+.settings-panel[data-tipo] .pasos-actividad li::marker{color:var(--familia);
+    font-weight:700}
+.settings-panel .field-help{display:block;
+    margin-top:4px}
+.titulo-contenido{margin-top:6px;
+    padding-top:14px;
+    border-top:1px solid var(--linea)}
+.barra-guardar{position:sticky;
+    bottom:0;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:18px -16px 0;
+    padding:10px 16px;
+    background:white;
+    border-top:1px solid var(--linea);
+    box-shadow:0 -4px 10px #1f254710}
+#estado-guardado{font-size:12px;
+    color:var(--identificacion)}
+#estado-guardado.pendiente{color:var(--comprension)}
+#estado-guardado.con-error{color:var(--lectura)}
+.barra-guardar .boton-principal{background:var(--azul);
+    border-color:var(--azul-oscuro);
+    color:white}
+.barra-guardar .boton-principal:hover{background:var(--azul-oscuro)}
+
+#panel-ia summary{cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+    color:#5939d0}
+#panel-ia summary small{font-weight:400;
+    color:#7a729b}
+#panel-ia[open] summary{margin-bottom:8px}
+
+@media(max-width:600px){
+.student-name{flex-direction:column;
+    gap:10px}}
+@media print{
+.actividad.seleccionada{box-shadow:none;
+    border-color:var(--linea)}}
+.document-actions button:disabled,
+.barra-guardar .boton-principal:disabled{opacity:.45;
+    cursor:not-allowed}
+.list-actions{display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px}
+/* Una palabra muy larga sin espacios baja de línea en vez de salirse de la ficha. */
+.worksheet{overflow-wrap:anywhere}
+.actividad{min-width:0}
+
+/* Presentación en el aula: una actividad a la vez y controles abajo. */
+.controles-presentacion{display:none}
+.modo-presentacion .controles-presentacion{position:sticky;
+    bottom:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    max-width:1000px;
+    margin:18px auto 0;
+    padding:12px;
+    border-radius:12px;
+    background:white;
+    box-shadow:0 4px 18px #1f254722}
+.controles-presentacion button{min-width:130px;
+    font-size:17px}
+.controles-presentacion .boton-principal{background:var(--azul);
+    border-color:var(--azul-oscuro);
+    color:white}
+.controles-presentacion button:disabled{opacity:.4;
+    cursor:not-allowed}
+#presentacion-salir{min-width:0;
+    margin-left:auto}
+#presentacion-posicion{min-width:170px;
+    text-align:center;
+    font-size:17px;
+    font-weight:700;
+    color:var(--tinta)}
+.icono-girado{display:inline-flex;
+    transform:rotate(180deg)}
+.modo-presentacion #bloques .actividad:not(.en-pantalla),
+.modo-presentacion .student-name{display:none}
+.modo-presentacion .worksheet{min-height:0}
+
+.actividad{background:#ffffffe6}
+.worksheet{max-width:680px}
+/* Pestañas de materia en el catálogo. */
+.catalog-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; margin-bottom: 12px; border-radius: 9px; background: #eef1f6; }
+.catalog-tabs button { min-height: 32px; padding: 4px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--tinta-suave); font-size: 13px; font-weight: 700; cursor: pointer; }
+.catalog-tabs button[aria-selected="true"] { background: white; color: var(--tinta); box-shadow: 0 1px 3px #1f254722; }
+.aviso-incompleta{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:#fff4d6;color:#7a5600;font-size:13px}
+.modo-presentacion .aviso-incompleta{display:none}
+/* Tipografía y tamaño elegidos para el material. */
+.worksheet[data-fuente="carta"] .block-actions,.worksheet[data-fuente="carta"] .aviso-incompleta,.worksheet[data-fuente="carta"] .add-activity{font-family:"Andika",sans-serif}
+.campos-letra{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campos-letra p{margin:0}
+.worksheet[data-fuente="carta"] :is(.writing-line,.formed-word,.word-bank-item){letter-spacing:0}
+#dialogo-material select{width:100%;padding:8px 10px;border:1px solid #cfd8e1;border-radius:6px;background:white;font:inherit}
+.campo-fuente{min-width:0}
+.campo-fuente>label{display:block;margin-bottom:6px}
+.selector-fuente-dialogo{display:flex;align-items:center;gap:8px}
+.selector-fuente-dialogo .muestra-fuente{min-width:34px;text-align:center}
+.selector-fuente-dialogo select{flex:1;min-width:0}
+/* Barra "Letra de la ficha", encima de la hoja. */
+.barra-letra{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;max-width:606px;margin:0 auto 16px;padding:8px 12px;border:1px solid #dfe5ee;border-radius:14px;background:white;box-shadow:0 2px 10px #203a5214}
+.barra-letra-titulo{font-size:13px;font-weight:700;color:#53627a}
+.selector-fuente,.opciones-tamano{display:flex;align-items:center;gap:5px;padding:3px 5px;border:1px solid #e5eaf1;border-radius:9px;background:#eef2f8}
+.selector-fuente select{min-width:0;max-width:100%;padding:5px 25px 5px 8px;border:1px solid #d8e0ea;border-radius:7px;background:white;color:#4b5a72;font:600 13px var(--letra);cursor:pointer}
+.selector-fuente select:focus-visible,#dialogo-material select:focus-visible{outline:3px solid #2f55c966;outline-offset:2px}
+.selector-fuente .muestra-fuente{padding:0 2px;font-size:18px}
+.barra-letra button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 12px;border:1px solid transparent;border-radius:8px;background:none;color:#4b5a72;font:600 14px var(--letra);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.barra-letra button:hover{background:#ffffffaa;color:var(--tinta)}
+.barra-letra button[aria-checked="true"]{background:white;color:var(--azul);border-color:#c9d6f3;box-shadow:0 1px 4px #2f55c933}
+.barra-letra button:disabled{cursor:wait}
+.selector-fuente select:disabled{opacity:.65;cursor:wait}
+.opciones-tamano button{min-width:40px;justify-content:center;padding:4px 8px;font-family:"Andika",sans-serif;font-weight:700}
+.opciones-tamano [data-tamano="pequena"]{font-size:13px}
+.opciones-tamano [data-tamano="normal"]{font-size:17px}
+.opciones-tamano [data-tamano="grande"]{font-size:23px}
+.modo-presentacion .barra-letra{display:none}
+.cambio-letra :is(.worksheet-heading,.student-name,#bloques){animation:cambio-letra .45s ease}
+@keyframes cambio-letra{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cambio-letra :is(.worksheet-heading,.student-name,#bloques){animation:none}}
+
+
+.ia-parametros label[hidden]{display:none}

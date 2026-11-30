@@ -1,0 +1,538 @@
+/* Ficha del editor, vista previa y presentación. */
+.worksheet-heading { margin-bottom: 12px; }
+.worksheet-heading h2 {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 7px;
+    padding: .16em .62em .23em;
+    border-radius: .45em;
+    background: #fff0bc;
+    font-size: clamp(23px, 4.7cqw, 36px);
+}
+.worksheet-heading p {
+    display: inline-block;
+    max-width: 100%;
+    padding: .15em .85em;
+    border-radius: 999px;
+    background: #e2f6f2;
+    color: #145e60;
+    font-size: 15px;
+    font-weight: 700;
+}
+#bloques {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 8px;
+}
+.actividad {
+    --acento: #087984;
+    --lavado: #eaf8f8;
+    --contorno: color-mix(in srgb, var(--acento) 27%, white);
+    grid-column: span 2;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(11px, 2.3cqw, 19px);
+    border: 1px solid var(--contorno);
+    border-radius: 16px;
+    background: var(--lavado);
+    box-shadow: none;
+    overflow: visible;
+}
+.actividad[data-tipo="lectura_breve"] { --acento: #b63058; --lavado: #fff0f4; }
+.actividad:is([data-tipo="seleccion_multiple"], [data-tipo="verdadero_falso"], [data-tipo="respuesta_corta"]) { --acento: #ae4a19; --lavado: #fff5e5; }
+.actividad:is([data-tipo="identificacion_texto"], [data-tipo="lectura_identificacion"]) { --acento: #386d39; --lavado: #edf7e6; }
+.actividad:is([data-tipo="ordenar_silabas"], [data-tipo="ordenar_palabras"]) { --acento: #a23167; --lavado: #fff0f6; }
+.actividad:is([data-tipo="palabra_imagen"], [data-tipo="asociacion"]) { --acento: #6337a3; --lavado: #f4ecfd; }
+.actividad[data-tipo="caligrafia"] { --acento: #895413; --lavado: #fff6dd; }
+.actividad:is([data-tipo="sopa_letras"], [data-tipo="crucigrama"]) { --acento: #6f409e; --lavado: #f5efff; }
+.actividad:is([data-tipo="operaciones"], [data-tipo="conteo_numeros"]) { --acento: #34569b; --lavado: #edf4ff; }
+.actividad[data-ancho="mitad"] { grid-column: span 1; }
+.actividad[data-alto="cuarto"] { min-height: 240px; }
+.actividad[data-alto="media"] { min-height: 480px; }
+.actividad.seleccionada { border-color: var(--acento); box-shadow: 0 0 0 2px var(--contorno); }
+.modo-presentacion #bloques .actividad { grid-column: 1 / -1; min-height: 0; }
+.actividad-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .55rem .9rem;
+    margin-bottom: .9rem;
+}
+.actividad .actividad-cabecera h3 {
+    display: flex;
+    align-items: center;
+    gap: .42em;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    color: var(--acento);
+    font-size: clamp(18px, 2.8cqw, 24px);
+    line-height: 1.25;
+}
+.numero-actividad {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 1.65em;
+    width: 1.65em;
+    height: 1.65em;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--acento);
+    color: white;
+    font: 700 1em/1 "Andika", sans-serif;
+}
+.activity-heading-label { min-width: 0; overflow-wrap: anywhere; }
+.actividad-consigna {
+    max-width: min(100%, 38ch);
+    margin: 0;
+    padding: .38em .75em;
+    border-radius: 10px;
+    background: #ffffffb3;
+    color: var(--tinta);
+    font-size: 16px;
+    line-height: 1.4;
+}
+.actividad-consigna:empty { display: none; }
+.actividad .texto-lectura {
+    margin: 0;
+    padding: .6em .75em;
+    border: 1px solid var(--contorno);
+    border-radius: 12px;
+    background: #ffffffbb;
+    font-size: clamp(18px, 3.1cqw, 25px);
+    line-height: 1.5;
+}
+.actividad .new-activity-content :is(.syllable-chip, .word-bank-item) {
+    min-width: 2.15em;
+    padding: .2em .53em;
+    border: 1px solid var(--contorno);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--lavado) 57%, white);
+    color: var(--acento);
+    font: 700 1.05em/1.4 var(--letra);
+    text-align: center;
+}
+.actividad .new-activity-content button.syllable-chip { min-height: 44px; }
+.actividad .new-activity-content button.syllable-chip:focus-visible { outline-color: var(--acento); }
+.actividad .new-activity-content button.syllable-chip:hover:not(:disabled) { border-color: var(--acento); }
+.actividad .syllable-choices { gap: .35em; }
+.actividad .word-bank { font-size: 20px; }
+.complete-bank { justify-content: center; margin: 0 0 .85rem; font-size: 20px; }
+.type-completar_palabras { --acento: #087984; --contorno: #bcdbe0; }
+.complete-words {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.8rem), 1fr));
+    align-items: stretch;
+    gap: .55rem;
+}
+.complete-exercise,
+.actividad .syllable-exercise,
+.actividad .quiz-question,
+.actividad .counting-row {
+    min-width: 0;
+    margin: 0;
+    padding: .55em;
+    border: 1px solid var(--contorno);
+    border-radius: 12px;
+    background: #ffffffb3;
+}
+.complete-exercise {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .45em;
+    font-size: clamp(18px, 3.3cqw, 23px);
+}
+.complete-image { width: calc(var(--ancho-dibujo) + var(--margen-dibujo, 0px)); max-width: 100%; margin: 0; }
+.complete-exercise .exercise-clue { flex: 0 0 100%; text-align: center; }
+.complete-word {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .08em;
+    min-width: 0;
+    max-width: 100%;
+    font-weight: 700;
+}
+.complete-word > span { min-width: 0; }
+.complete-word .word-gap,
+.actividad .formed-word {
+    min-height: 1.8em;
+    padding: .13em .35em;
+    border: 1px solid var(--acento);
+    border-radius: 9px;
+    background: white;
+    color: var(--tinta);
+    font: inherit;
+}
+.complete-word .word-gap { display: inline-block; width: 3.2em; text-align: center; vertical-align: middle; }
+.complete-word .word-gap:not(input):empty { border-style: dashed; }
+.complete-word .word-gap.solution-answer { width: auto; min-width: 3.2em; color: var(--acento); }
+.complete-word input.word-gap { min-height: 44px; }
+.actividad .syllable-exercise + .syllable-exercise,
+.actividad .quiz-question + .quiz-question { margin-top: .55rem; }
+.actividad .syllable-exercise { font-size: clamp(18px, 3.05cqw, 22px); }
+.actividad .syllable-exercise-row { flex-wrap: wrap; gap: .6em; }
+.syllable-work { flex: 1 0 min(100%, 9rem); min-width: 0; }
+.actividad .formed-word { width: min(100%, 14em); margin: .4em 0 0; overflow-wrap: anywhere; }
+.actividad .formed-sentence { width: 100%; }
+.syllable-exercise .small-secondary { margin-top: .55em; }
+.actividad .syllable-exercise-row .exercise-image { max-width: 100%; margin-inline: auto; }
+.actividad .syllable-exercise-row .exercise-image img { max-width: 100%; }
+.actividad .exercise-clue {
+    flex: 1 0 min(100%, 8rem);
+    min-width: 0;
+    margin: 0;
+    color: var(--tinta-suave);
+    font-size: clamp(15px, 2.45cqw, 18px);
+    line-height: 1.4;
+}
+
+.picture-association {
+    --espacio-union: clamp(32px, 10cqw, 84px);
+    --distancia-punto: 10px;
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0 var(--espacio-union);
+    margin: 0;
+    font-size: clamp(16px, 2.8cqw, 22px);
+}
+.picture-association :is(.association-word, .association-picture) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    gap: .3em;
+    min-width: 0;
+    min-height: 44px;
+    margin: .28em 0;
+    padding: .26em .35em;
+    border: 1px solid var(--contorno, #d4bbea);
+    border-radius: 12px;
+    background: #ffffffd9;
+    color: var(--tinta);
+    font: inherit;
+    text-align: center;
+}
+.picture-association .association-word { grid-column: 1; color: var(--acento, #6337a3); font-weight: 700; }
+.picture-association .association-picture { grid-column: 2; }
+.picture-association .association-picture:has(img):not(:is(.association-linked, :focus-visible, :hover)) { border-color: transparent; background: none; }
+.picture-association .association-caption { min-width: 0; overflow-wrap: anywhere; }
+.association-word::after,
+.association-picture::before,
+.columnas-asociacion p::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--acento, #6337a3);
+    border-radius: 50%;
+    background: white;
+}
+.association-word::after { left: calc(100% + var(--distancia-punto)); transform: translate(-50%, -50%); }
+.association-picture::before { right: calc(100% + var(--distancia-punto)); transform: translate(50%, -50%); }
+.picture-association :is(.chosen, .association-linked, button:hover) { border-color: var(--acento, #6337a3); }
+.association-word:is(.chosen, .association-linked)::after,
+.association-picture.association-linked::before { background: var(--acento, #6337a3); }
+.association-tag {
+    flex: 0 0 1.55em;
+    display: inline-grid;
+    place-items: center;
+    height: 1.55em;
+    border-radius: 50%;
+    background: var(--lavado, #f4ecfd);
+    color: var(--acento, #6337a3);
+    font: 700 .72em/1 var(--fuente-interfaz);
+}
+.association-lines {
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--espacio-union) / 2 + var(--distancia-punto));
+    width: calc(var(--espacio-union) - 2 * var(--distancia-punto));
+    height: 100%;
+    pointer-events: none;
+    stroke: var(--acento, #6337a3);
+    stroke-width: 2;
+}
+.picture-association .pair-image { min-width: 0; }
+.picture-association .pair-image img { max-width: 100%; }
+.columnas-asociacion p { position: relative; background: #ffffffce; border-color: var(--contorno); border-radius: 10px; }
+.columnas-asociacion p::after { inset-inline-start: calc(100% + 3px); transform: translateY(-50%); }
+.columnas-asociacion > :last-child p::after { inset-inline-start: auto; inset-inline-end: calc(100% + 3px); }
+
+.actividad .quiz-options { gap: .35em; }
+.actividad .quiz-options :is(p, button) { padding: .35em .55em; border: 1px solid var(--contorno); border-radius: 9px; background: white; }
+.actividad .new-activity-content .quiz-options button { min-height: 44px; }
+.actividad .identification-goals { margin: 0 0 .55em; color: var(--acento); }
+.actividad .true-false-list { margin: .55em 0 0; padding-left: 1.4em; }
+.actividad .true-false-row { font-size: clamp(17px, 2.7cqw, 21px); margin-block: .45em; padding: .35em; border-radius: 8px; background: #ffffffa6; }
+.actividad :is(.answer-box, .answer-line, .tf-box) { border-color: var(--contorno); }
+.actividad .answer-box { min-width: 2.5em; }
+.actividad .answer-line { width: 100%; }
+.actividad .practice-actions { flex-wrap: wrap; }
+.actividad .operations { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); font-size: clamp(18px, 3.2cqw, 24px); gap: .5rem; }
+.actividad .operations-vertical { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+.actividad :is(.operation, .counting-row) { flex-wrap: wrap; }
+.actividad .operation { max-width: 100%; padding: .35em; border: 1px solid var(--contorno); background: #ffffffaa; border-radius: 10px; }
+.actividad .operations-vertical .operation { width: auto; }
+.actividad .counting-prompt { font-size: 1em; }
+.actividad .writing-line { background-color: #ffffffaa; overflow: visible; height: auto; min-height: 54px; white-space: normal; }
+
+.actividad .crossword-clues { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.actividad .crossword-clue-group h4 { color: var(--acento); }
+.actividad ol.crossword-clue-list { display: grid; gap: .45rem; margin: 0; padding: 0; }
+.actividad .crossword-clue {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    justify-items: start;
+    gap: .05em .4em;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: .45em;
+    border-color: var(--contorno);
+    font-size: clamp(16px, 2.6cqw, 19px);
+    line-height: 1.3;
+}
+.actividad .crossword-clue-number { position: static; color: white; background: var(--acento); }
+.actividad .crossword-clue-length { grid-column: 2; font-size: .76em; }
+.actividad .crossword-clue-image { max-width: 100%; }
+.actividad .crossword-cell { border-color: var(--acento); }
+
+@container ficha (max-width: 510px) {
+    .actividad[data-ancho="mitad"] { grid-column: 1 / -1; }
+    .actividad .actividad-cabecera { align-items: flex-start; }
+}
+
+.student-name {
+    gap: 28px;
+    font-size: 19px;
+}
+.student-name p {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex: 1;
+    margin: 0;
+}
+.student-name .fecha { flex: 0 0 36%; }
+.student-name span { flex: 1; width: auto; }
+
+.worksheet #bloques > .actividad :is(.quiz-question, .syllable-exercise, .counting-row, .operation, .true-false-row) {
+    border-inline-start: 3px solid var(--familia-fondo);
+    padding-inline-start: .6em;
+}
+.worksheet #bloques > .actividad .syllable-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45em;
+}
+.worksheet #bloques > .actividad .syllable-chip {
+    min-width: 2.15em;
+    padding: .2em .6em;
+    border: 1px solid color-mix(in srgb, var(--familia) 24%, white);
+    border-radius: 12px;
+    background: var(--familia-fondo);
+    color: var(--tinta);
+    box-shadow: 0 1px 2px #19324a0a;
+    font: inherit;
+    font-size: clamp(18px, 2.6cqw, 24px);
+    text-align: center;
+}
+.worksheet #bloques > .actividad .formed-sentence {
+    min-height: 44px;
+    padding: 0 .3em;
+    border-bottom: 2px solid color-mix(in srgb, var(--familia) 38%, #a8b9c9);
+    color: var(--tinta);
+    font-size: clamp(19px, 2.8cqw, 23px);
+}
+.worksheet #bloques > .actividad .answer-box {
+    border: 1.5px solid color-mix(in srgb, var(--familia) 34%, #dbe5ee);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--familia-fondo) 48%, white);
+    box-shadow: inset 0 1px 2px #244c6a0d;
+}
+.worksheet #bloques > .actividad .answer-line {
+    border-bottom-color: color-mix(in srgb, var(--familia) 42%, #a8b9c9);
+}
+.worksheet #bloques > .actividad :is(input.answer-box, input.answer-line):focus-visible {
+    border-color: var(--familia);
+    outline: 3px solid color-mix(in srgb, var(--familia-fondo) 72%, transparent);
+    outline-offset: 2px;
+}
+.worksheet #bloques > .actividad :is(.quiz-options p, .quiz-options button, .answer-choice) {
+    border-color: color-mix(in srgb, var(--familia) 28%, white);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--familia-fondo) 48%, white);
+}
+.worksheet #bloques > .actividad .tf-box {
+    border-color: color-mix(in srgb, var(--familia) 44%, #dbe5ee);
+    border-radius: 10px;
+}
+.worksheet #bloques > .actividad .tf-box:is(.chosen, .solution-answer) {
+    border-color: var(--familia);
+    background: var(--familia-fondo);
+    color: var(--familia);
+}
+.worksheet #bloques > .actividad :is(button.syllable-chip, .quiz-options button, .answer-choice, .tf-box):hover:not(:disabled) {
+    border-color: var(--familia);
+}
+.worksheet #bloques > .actividad button.syllable-chip:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--familia-fondo) 72%, transparent);
+    outline-offset: 2px;
+}
+:where(body:not(.modo-presentacion)) .worksheet #bloques > .actividad.seleccionada {
+    border-color: var(--familia);
+    box-shadow: 0 0 0 4px var(--familia-fondo);
+}
+@media print {
+    .worksheet #bloques > .actividad.seleccionada { border-color: var(--linea); }
+}
+
+/* Tamaños uniformes para acciones y controles de tipografía. */
+.vista-editor .document-toolbar .back-button {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+}
+.vista-editor .document-toolbar #editar-material {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 116px;
+    width: 116px;
+    min-width: 116px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+.vista-editor .document-toolbar .document-actions :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 0 0 95px;
+    width: 95px;
+    min-width: 95px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+.vista-editor .document-toolbar .document-actions .icon {
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+}
+.vista-editor .document-toolbar .barra-letra {
+    align-items: center;
+    gap: 6px;
+}
+.vista-editor .document-toolbar .selector-fuente,
+.vista-editor .document-toolbar .opciones-tamano {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    min-height: 38px;
+    padding: 2px;
+    box-sizing: border-box;
+}
+.vista-editor .document-toolbar .selector-fuente select {
+    height: 34px;
+    min-height: 34px;
+    padding-block: 0;
+    border-radius: 6px;
+    font-family: var(--fuente-interfaz);
+    font-size: 13px;
+    line-height: 1;
+}
+.vista-editor .document-toolbar .barra-letra .opciones-tamano button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 6px;
+    font-family: var(--fuente-interfaz);
+    line-height: 1;
+}
+.vista-editor .barra-guardar .boton-principal {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.15;
+}
+.vista-editor .barra-guardar { justify-content: space-between; }
+.vista-editor .document-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+.vista-editor .document-toolbar .datos-documento {
+    flex: 0 1 360px;
+    min-width: 240px;
+}
+.vista-editor .document-toolbar .barra-letra {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: max-content;
+    margin: 0 auto;
+    padding: 3px 5px;
+    border: 1px solid #cfe4df;
+    border-radius: 9px;
+    background: #f6fbf9;
+}
+.vista-editor .document-toolbar .document-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    width: max-content;
+    margin: 0;
+    justify-content: flex-end;
+}
+@media screen and (min-width: 1380px) {
+    .vista-editor .document-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    .vista-editor .document-toolbar .barra-letra { margin: 0; }
+    .vista-editor .document-toolbar .document-actions {
+        justify-self: end;
+        margin: 0;
+    }
+}
+@media screen and (max-width: 1379px) {
+    .vista-editor .document-toolbar .document-actions { margin-left: auto; }
+}
+

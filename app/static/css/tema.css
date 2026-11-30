@@ -1,0 +1,125 @@
+/* Letra, colores y franja comunes a todas las páginas. */
+/* Letra carta (cursiva escolar) para las fichas. */
+@font-face {
+    font-family: "Carta";
+    src: url("../fonts/PlaywritePE-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Andika";
+    src: url("../fonts/andika-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("../fonts/andika-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika Escolar";
+    src: url("../fonts/Andika-Regular.ttf?v=escolar-1") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika Escolar";
+    src: url("../fonts/Andika-Bold.ttf?v=escolar-1") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Comic Neue Escolar";
+    src: url("../fonts/ComicNeue-Regular.ttf?v=escolar-1") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Comic Neue Escolar";
+    src: url("../fonts/ComicNeue-Bold.ttf?v=escolar-1") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Patrick Hand Escolar";
+    src: url("../fonts/PatrickHand-Regular.ttf?v=escolar-1") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Delius Escolar";
+    src: url("../fonts/Delius-Regular.ttf?v=escolar-1") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --tinta: #203e46;
+    --tinta-suave: #526973;
+    --linea: #d9e7eb;
+    --borde-control: #b7cdd1;
+    --azul: #106c75;
+    --azul-oscuro: #0c555d;
+    --azul-claro: #e4f3f3;
+    --superficie: #fff;
+    --fondo-app: #f4f8f6;
+    --fondo: var(--fondo-app);
+    --radio-control: 10px;
+    --radio-tarjeta: 16px;
+    --alto-control: 44px;
+    --sombra-tarjeta: 0 8px 28px #244b600b;
+    --fuente-interfaz: "Segoe UI", system-ui, sans-serif;
+    --fuente-titulo: "Trebuchet MS", "Segoe UI", sans-serif;
+    --amarillo: #f2b705;
+    --lectura: #c2255c;
+    --comprension: #d9480f;
+    --identificacion: #2b8a3e;
+    --ordenamiento: #1971c2;
+    --asociacion: #6741d9;
+    --completar: #0b7285;
+    --escritura: #8a5a00;
+    --juegos: #ae3ec9;
+    --matematica: #364fc7;
+    --letra: "Andika", "Segoe UI", Arial, sans-serif;
+}
+
+.muestra-fuente{display:inline-block;color:var(--tinta);font:700 20px/1 "Andika Escolar","Andika",sans-serif;white-space:nowrap}
+.muestra-fuente[data-fuente="andika"]{font-feature-settings:"ss13" 0}
+.muestra-fuente[data-fuente="comic_neue"]{font-family:"Comic Neue Escolar","Andika Escolar","Andika",sans-serif}
+.muestra-fuente[data-fuente="patrick_hand"]{font-family:"Patrick Hand Escolar","Andika Escolar","Andika",sans-serif}
+.muestra-fuente[data-fuente="delius"]{font-family:"Delius Escolar","Andika Escolar","Andika",sans-serif}
+.muestra-fuente[data-fuente="trebuchet_ms"]{font-family:"Trebuchet MS","Segoe UI",sans-serif}
+.muestra-fuente[data-fuente="calibri"]{font-family:"Calibri",Arial,sans-serif}
+.muestra-fuente[data-fuente="carta"]{font:400 21px/1 "Carta",cursive}
+
+/* Cada familia de actividades conserva su color en el catálogo, la ficha y el panel. */
+[data-familia], [data-tipo] { --familia: var(--tinta-suave); --familia-fondo: #f1f3f8; }
+[data-familia="lectura"], [data-tipo="lectura_breve"] { --familia: var(--lectura); --familia-fondo: #fdeef3; }
+[data-familia="comprension"], [data-tipo="seleccion_multiple"] { --familia: var(--comprension); --familia-fondo: #fff0e6; }
+[data-familia="identificacion"], [data-tipo="identificacion_texto"] { --familia: var(--identificacion); --familia-fondo: #e8f5eb; }
+[data-familia="formacion_ordenamiento"], [data-tipo="ordenar_silabas"] { --familia: var(--ordenamiento); --familia-fondo: #e6f1fb; }
+[data-familia="asociacion"], [data-tipo="palabra_imagen"] { --familia: var(--asociacion); --familia-fondo: #f0ebfd; }
+[data-tipo="verdadero_falso"], [data-tipo="respuesta_corta"] { --familia: var(--comprension); --familia-fondo: #fff0e6; }
+[data-tipo="ordenar_palabras"] { --familia: var(--ordenamiento); --familia-fondo: #e6f1fb; }
+[data-familia="completar"], [data-tipo="completar_palabras"] { --familia: var(--completar); --familia-fondo: #e3f4f7; }
+[data-familia="escritura"], [data-tipo="caligrafia"] { --familia: var(--escritura); --familia-fondo: #fbf1de; }
+[data-familia="juegos"], [data-tipo="sopa_letras"], [data-tipo="crucigrama"] { --familia: var(--juegos); --familia-fondo: #f8ebfb; }
+[data-familia="operaciones"], [data-familia="numeros"], [data-tipo="operaciones"], [data-tipo="conteo_numeros"] { --familia: var(--matematica); --familia-fondo: #eaedfb; }
+
+/* SweetAlert con la misma letra y colores de la aplicación. */
+.swal2-popup { font-family: var(--fuente-interfaz); color: var(--tinta); border-radius: var(--radio-tarjeta); }
+.swal2-title { font-size: 21px; color: var(--tinta); }
+.swal2-html-container { font-size: 16px; color: var(--tinta-suave); }
+.swal2-styled.swal2-confirm { min-height: var(--alto-control); background: var(--azul); border-radius: var(--radio-control); }
+.swal2-styled.swal2-confirm.peligro { background: var(--lectura); }
+.swal2-styled.swal2-cancel { min-height: var(--alto-control); background: var(--superficie); color: var(--tinta); border: 1px solid var(--borde-control); border-radius: var(--radio-control); }
+.swal2-styled:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.swal2-toast .swal2-title { font-size: 15px; margin: 0 6px; }
+.swal2-icon-content > .icono-aviso { display: block; width: 1em; height: 1em; }
+.swal2-loader:has(.icono-aviso) { border: 0; color: var(--azul); }
+.swal2-loader > .icono-aviso { width: 100%; height: 100%; }
+/* Los avisos van arriba a la derecha, debajo de la barra de botones del editor. */
+.swal2-container.swal2-top-end { padding-top: 124px; }

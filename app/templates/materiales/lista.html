@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block clase_cuerpo %}vista-biblioteca{% endblock %}
+{% block estilos_vista %}<link rel="stylesheet" href="{{ url_for('static', filename='css/biblioteca-v10.css', v='v10-estilos-1') }}">{% endblock %}
+{% block titulo %}Mis materiales{% endblock %}
+{% block contenido %}
+<h1 class="sr-only">Mis materiales</h1>
+<div class="materials-layout">
+    <aside class="library-create" aria-labelledby="crear-titulo">
+    <h2 id="crear-titulo">Crear material</h2>
+    <p class="hint">Prepara tu próxima ficha para el aula.</p>
+    <form id="crear-material" method="post" action="{{ url_for('materiales.crear') }}">
+        <p>
+            <label for="titulo">Título del material</label>
+            <input id="titulo" name="titulo" maxlength="80" placeholder="Practicamos la letra M"
+                   pattern=".*\p{L}.*\p{L}.*" title="El título debe incluir al menos dos letras." required>
+        </p>
+
+        <p>
+            <label for="grado">Grado</label>
+            <input id="grado" name="grado" maxlength="50" value="1.º de primaria" list="grados-sugeridos" autocomplete="off"
+                   pattern=".*[\p{L}\p{N}].*" title="El grado debe incluir letras o números." required>
+            <datalist id="grados-sugeridos">
+                <option value="1.º de primaria"></option>
+            </datalist>
+        </p>
+
+        <p>
+            <label for="materia">Materia</label>
+            <select id="materia" name="materia">
+                <option value="lenguaje">Lenguaje</option>
+                <option value="matematica">Matemática</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="tema">Tema (opcional)</label>
+            <input id="tema" name="tema" maxlength="100" placeholder="Los animales de la granja"
+                   pattern="(?:\s*|.*\p{L}.*)" title="El tema debe incluir letras si lo indicas.">
+        </p>
+
+        <fieldset class="elegir-letra">
+            <legend>Tipografía de la ficha</legend>
+            <div class="fuente-selector-formulario">
+                <span class="muestra-fuente" id="muestra-fuente-crear" data-fuente="delius"
+                    aria-hidden="true">Aa</span>
+                <select id="fuente" name="fuente" aria-label="Tipografía de la ficha">
+                    <optgroup label="Letra imprenta">
+                        <option value="delius" selected>Delius</option>
+                        <option value="comic_neue">Comic Neue</option>
+                        <option value="patrick_hand">Patrick Hand</option>
+                    </optgroup>
+                    <option value="trebuchet_ms">Trebuchet MS</option>
+                    <option value="calibri">Calibri</option>
+                    <optgroup label="Letra cursiva">
+                        <option value="carta">Carta</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="tamanos-letra">
+                <span>Tamaño</span>
+                <label title="Letra pequeña"><input type="radio" name="tamano_letra" value="pequena" aria-label="Pequeña"><span class="tamano-pequena" aria-hidden="true">A</span></label>
+                <label title="Letra normal"><input type="radio" name="tamano_letra" value="normal" aria-label="Normal" checked><span class="tamano-normal" aria-hidden="true">A</span></label>
+                <label title="Letra grande"><input type="radio" name="tamano_letra" value="grande" aria-label="Grande"><span class="tamano-grande" aria-hidden="true">A</span></label>
+            </div>
+            <p class="hint">Puedes cambiarla después desde el editor.</p>
+        </fieldset>
+
+        <button type="submit">Crear y abrir</button>
+    </form>
+
+    <p id="mensaje" role="status"></p>
+
+    </aside>
+    <section class="library-collection" aria-label="Lista de materiales">
+    <h2 class="sr-only">Materiales guardados</h2>
+
+    <div class="library-toolbar">
+    <div class="library-toolbar-top">
+        <div class="pestanas-materiales" role="group" aria-label="Ver materiales">
+            <button type="button" id="ver-guardados" aria-pressed="true">Mis materiales</button>
+            <button type="button" id="ver-papelera" aria-pressed="false">Papelera</button>
+        </div>
+    </div>
+    <p id="nota-papelera" class="hint" hidden>Los materiales de la papelera no se pueden abrir. Recupéralos para volver a usarlos.</p>
+
+    <div class="filtros-materiales">
+        <p>
+            <label for="buscar-material">Buscar</label>
+            <input id="buscar-material" type="search" placeholder="Título o tema" autocomplete="off">
+        </p>
+        <p>
+            <label for="filtro-materia">Materia</label>
+            <select id="filtro-materia">
+                <option value="">Todas</option>
+                <option value="lenguaje">Lenguaje</option>
+                <option value="matematica">Matemática</option>
+            </select>
+        </p>
+    </div>
+
+    <div class="library-filters" role="group" aria-label="Filtrar por estado">
+        <button type="button" data-estado="" aria-pressed="true">Todos</button>
+        <button type="button" data-estado="borrador" aria-pressed="false">Borradores</button>
+        <button type="button" data-estado="revisado" aria-pressed="false">Revisados</button>
+    </div>
+    </div>
+    <p id="estado-lista" role="status">Cargando materiales...</p>
+
+    <ul id="lista-materiales" data-api="{{ url_for('materiales.listar') }}"
+        data-editor="{{ url_for('web.editor_material', material_id=0) }}"></ul>
+
+    </section>
+    </div>
+    <script src="{{ url_for('static', filename='js/materiales.js', v='mdi-1') }}" defer></script>
+{% endblock %}

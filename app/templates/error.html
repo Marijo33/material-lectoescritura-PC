@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Página no disponible{% endblock %}
+{% block clase_pagina %}compact-page{% endblock %}
+{% block contenido %}
+<section class="card">
+    <h1>No encontramos esta página</h1>
+    <p>El material no existe, fue eliminado o pertenece a otra cuenta.</p>
+    <div class="acciones-formulario"><a class="button-link" href="{{ url_for('web.mis_materiales') }}">Volver a mis materiales</a></div>
+</section>
+{% endblock %}

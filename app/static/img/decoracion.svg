@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+    <!-- lápiz -->
+    <g transform="translate(10 30) rotate(-25 20 40) scale(0.85)" stroke="#d9480f">
+      <rect x="8" y="10" width="16" height="56" rx="2" fill="#ffe8cc"/>
+      <path d="M8 66 L16 84 L24 66 Z" fill="#fff4e6"/>
+      <path d="M8 18 H24"/>
+    </g>
+    <!-- libro abierto -->
+    <g transform="translate(551 120) scale(0.75)" stroke="#1971c2">
+      <path d="M30 12 C20 4 6 4 2 8 V48 C10 42 22 42 30 50 C38 42 50 42 58 48 V8 C54 4 40 4 30 12 Z" fill="#e7f1fb"/>
+      <path d="M30 12 V50 M10 18 H24 M10 26 H24 M36 18 H50 M36 26 H50"/>
+    </g>
+    <!-- estrella -->
+    <path transform="translate(8 250) scale(0.9)" stroke="#f2b705" fill="#fff6d1"
+          d="M24 2 L30 17 L46 18 L34 28 L38 44 L24 35 L10 44 L14 28 L2 18 L18 17 Z"/>
+    <!-- bloque A -->
+    <g transform="translate(556 340) scale(0.8)" stroke="#c2255c">
+      <rect x="2" y="2" width="44" height="44" rx="6" fill="#fdeef3"/>
+      <path d="M14 36 L24 12 L34 36 M18 28 H30"/>
+    </g>
+    <!-- nube -->
+    <path transform="translate(2 460) scale(0.8)" stroke="#1971c2" fill="#eef5fc"
+          d="M14 40 C4 40 2 28 10 24 C10 12 26 8 32 18 C38 8 56 12 54 26 C62 28 62 40 52 40 Z"/>
+    <!-- sol -->
+    <g transform="translate(552 530) scale(0.8)" stroke="#f2b705">
+      <circle cx="26" cy="26" r="12" fill="#fff6d1"/>
+      <path d="M26 2 V8 M26 44 V50 M2 26 H8 M44 26 H50 M9 9 L13 13 M39 39 L43 43 M9 43 L13 39 M39 13 L43 9"/>
+    </g>
+    <!-- manzana -->
+    <g transform="translate(6 650) scale(0.85)" stroke="#2b8a3e">
+      <path d="M24 14 C14 6 2 12 4 26 C6 40 16 48 24 44 C32 48 42 40 44 26 C46 12 34 6 24 14 Z" fill="#e8f5eb"/>
+      <path d="M24 14 C24 8 27 4 32 2"/>
+    </g>
+    <!-- bloque B -->
+    <g transform="translate(556 730) scale(0.8)" stroke="#6741d9">
+      <rect x="2" y="2" width="44" height="44" rx="6" fill="#f0ebfd"/>
+      <path d="M16 12 V36 H28 C34 36 36 32 36 30 C36 26 33 24 28 24 H16 M16 12 H27 C32 12 34 15 34 18 C34 21 31 24 27 24"/>
+    </g>
+    <!-- brillos -->
+    <g stroke="#c2255c"><path d="M24 170 V182 M18 176 H30"/><path d="M576 270 V282 M570 276 H582"/></g>
+    <g stroke="#2b8a3e"><path d="M26 590 V602 M20 596 H32"/><path d="M574 640 V652 M568 646 H580"/></g>
+    <g stroke="#1971c2"><circle cx="578" cy="40" r="4"/><circle cx="24" cy="860" r="4"/><circle cx="580" cy="860" r="5"/></g>
+  </g>
+</svg>

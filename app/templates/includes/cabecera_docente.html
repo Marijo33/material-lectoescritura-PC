@@ -1,0 +1,11 @@
+<header class="site-header cabecera-unificada{% if request.endpoint == 'web.editor_material' %} app-header no-imprimir{% endif %}">
+    <a class="brand" href="{{ url_for('web.inicio') }}">
+        <span>Colegio Nuevo Amanecer<small>Fe y Alegría "A" Materiales de lectoescritura</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+        <a href="{{ url_for('web.mis_materiales') }}" {% if request.endpoint == 'web.mis_materiales' %}aria-current="page"{% elif request.endpoint == 'web.editor_material' %}aria-current="location"{% endif %}>Mis materiales</a>
+        {% if request.endpoint != 'salidas.pizarra' %}
+        <a href="{{ url_for('salidas.pizarra') }}" target="_blank" rel="noopener">Pizarra</a>
+        {% endif %}
+    </nav>
+</header>

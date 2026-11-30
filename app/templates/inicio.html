@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block clase_cuerpo %}vista-inicio{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/espacio-docente.css', v='mdi-1') }}">{% endblock %}
+
+{% block titulo %}Materiales de lectoescritura Colegio Nuevo Amanecer Fe y Alegría "A"{% endblock %}
+{% block clase_pagina %}bienvenida{% endblock %}
+{% macro icono(nombre) -%}
+    <svg class="icono-funcion" aria-hidden="true"><use href="{{ url_for('static', filename='img/editor-icons.svg') }}#{{ nombre }}"></use></svg>
+{%- endmacro %}
+{% block contenido %}
+<section class="portada">
+    <div class="portada-texto">
+        <p class="portada-etiqueta">
+            <svg class="portada-icono" aria-hidden="true"><use href="{{ url_for('static', filename='img/editor-icons.svg') }}#sunrise"></use></svg>
+            Materiales para primero de primaria
+        </p>
+        <h1>¡Bienvenidas, maestras!<br>¡Bienvenidos, maestros!</h1>
+        <p>Este es el espacio docente del Colegio Nuevo Amanecer Fe y Alegría "A". Aquí puedes crear fichas de lectura, escritura y matemática, adaptarlas al ritmo de tus estudiantes e imprimirlas o presentarlas en clase.</p>
+        <div class="portada-acciones">
+            <a class="button-link" href="{{ url_for('web.mis_materiales') }}">Comenzar</a>
+        </div>
+    </div>
+    <img class="portada-foto" src="{{ url_for('static', filename='img/lectoescritura-cottonbro.jpg') }}"
+        alt="Manos de un estudiante escribiendo en un cuaderno abierto"
+        width="1200" height="1800">
+</section>
+
+<section class="bienvenida-seccion">
+    <h2>Qué puedes hacer</h2>
+    <ul class="funciones">
+        <li>
+            {{ icono('file') }}
+            <h3>Crear materiales</h3>
+            <p>Organiza fichas de lenguaje o matemática con título, grado y tema.</p>
+        </li>
+        <li>
+            {{ icono('syllables') }}
+            <h3>Elegir actividades</h3>
+            <p>{{ catalogo|length }} tipos de actividad agrupados por familia: lectura, sílabas, comprensión y más.</p>
+        </li>
+        <li>
+            {{ icono('bulb') }}
+            <h3>Pedir ayuda a la IA</h3>
+            <p>Genera un borrador del contenido; tú lo revisas y decides si lo usas.</p>
+        </li>
+        <li>
+            {{ icono('play') }}
+            <h3>Imprimir o presentar</h3>
+            <p>Descarga la ficha en PDF o muéstrala en el aula, una actividad a la vez.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="bienvenida-seccion">
+    <h2>Cómo funciona</h2>
+    <ol class="pasos">
+        <li>
+            <h3>Crea tu material</h3>
+            <p>Indica el título, el grado y la materia.</p>
+        </li>
+        <li>
+            <h3>Agrega y edita actividades</h3>
+            <p>Elígelas del catálogo, ordénalas y agrega imágenes.</p>
+        </li>
+        <li>
+            <h3>Imprime o presenta</h3>
+            <p>Revisa la vista previa y usa la ficha en clase.</p>
+        </li>
+    </ol>
+</section>
+
+<section class="bienvenida-seccion">
+    <h2>Tipos de actividad</h2>
+    {% for materia, nombre in materias %}
+    <h3 class="tipos-materia">{{ nombre }}</h3>
+    <ul class="tipos">
+        {% for item in catalogo if item.materia == materia %}
+        <li data-familia="{{ item.familia }}">{{ item.actividad }}</li>
+        {% endfor %}
+    </ul>
+    {% endfor %}
+</section>
+
+<footer class="bienvenida-pie">Colegio Nuevo Amanecer Fe y Alegría "A" · Primero de primaria · 2026</footer>
+{% endblock %}

@@ -1,0 +1,146 @@
+/* Contenido de cada actividad en el editor, la presentación y la participación. */
+@media screen {
+    .document-toolbar .document-actions :is(button, a),
+    .document-toolbar #editar-material,
+    .controles-presentacion :is(button, a),
+    .ficha-alumno button[type="submit"] { border-radius: 12px; }
+    .document-toolbar .document-actions a {
+        display: inline-flex; align-items: center; padding: 6px 10px;
+        border: 1px solid #ceddd8; color: #28565b; text-decoration: none;
+    }
+    .actividad .numero-actividad, .ejercicio-alumno .numero-actividad {
+        background: var(--familia-fondo, #e6f3ef); color: var(--familia, #245963);
+    }
+    .actividad .texto-lectura, .ejercicio-alumno .texto-lectura {
+        padding: .55em .85em; border-inline-start: 3px solid var(--familia, #458876);
+        border-radius: 0 10px 10px 0; background: var(--familia-fondo, #edf6f3);
+        white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .actividad .syllable-bank, .actividad .syllable-choices { display: flex; flex-wrap: wrap; gap: .45em; }
+    .actividad .silaba-apoyo, .actividad .new-activity-content .syllable-chip {
+        display: inline-block; padding: .12em .6em; border-radius: 12px;
+        background: var(--familia-fondo); color: var(--tinta);
+    }
+    .actividad .palabras-incompletas {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+        list-style: none; gap: .65em; padding: 0;
+    }
+    .palabras-incompletas li { min-width: 0; overflow-wrap: anywhere; }
+    .parte-faltante {
+        display: inline-block; min-width: 1.9em; line-height: 1; border: 1.5px solid #669394;
+        border-radius: .3em; color: transparent; vertical-align: baseline;
+    }
+    .actividad :is(.association-picture, .association-word, .answer-choice, .counting-row, .crossword-clue) {
+        border-radius: 14px;
+    }
+    .actividad .practice-actions button, .actividad .tf-box { border-radius: 12px; }
+}
+.ficha-alumno { font-size: 1.1rem; line-height: 1.6; overflow-wrap: anywhere; }
+.ejercicio-alumno h2 { display: flex; align-items: center; gap: .55em; font: inherit; font-weight: 700; font-size: 1.25em; }
+.ejercicio-alumno .numero-actividad {
+    display: inline-grid; place-items: center; flex: none; width: 1.8em; height: 1.8em;
+    border-radius: 50%; font-family: "Andika", sans-serif;
+}
+.ejercicio-alumno .consigna-alumno { color: #4c6272; }
+.ejercicio-alumno img { display: block; margin: .6em 0; }
+.lectura-contenido[data-imagen-posicion="izquierda"],
+.lectura-contenido[data-imagen-posicion="derecha"] { display: grid; grid-template-columns: minmax(0, var(--ancho-imagen-lateral, 38%)) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.lectura-contenido[data-imagen-posicion="derecha"] { grid-template-columns: minmax(0, 1fr) minmax(0, var(--ancho-imagen-lateral, 38%)); }
+.lectura-contenido[data-imagen-posicion="izquierda"] > .lectura-ilustracion,
+.lectura-contenido[data-imagen-posicion="derecha"] > .lectura-ilustracion { grid-row: 1; min-width: 0; text-align: center; }
+.lectura-contenido[data-imagen-posicion="izquierda"] > .lectura-ilustracion { grid-column: 1; }
+.lectura-contenido[data-imagen-posicion="derecha"] > .lectura-ilustracion { grid-column: 2; }
+.lectura-contenido[data-imagen-posicion="izquierda"] > .texto-lectura,
+.lectura-contenido[data-imagen-posicion="derecha"] > .texto-lectura { grid-row: 1; grid-column: 2; min-width: 0; }
+.lectura-contenido[data-imagen-posicion="derecha"] > .texto-lectura { grid-column: 1; }
+.lectura-contenido .lectura-ilustracion { transform: translateX(var(--imagen-lado-x, 0px)); margin-top: var(--imagen-lado-y, 0px); }
+.lectura-contenido .lectura-ilustracion img { max-width: 100%; margin: 0 auto; object-fit: contain; }
+.ejercicio-alumno label, .ejercicio-alumno select, .ejercicio-alumno input { font-family: inherit; }
+.ejercicio-alumno > p > :is(input, select) { width: min(100%, 32rem); border-radius: 10px; }
+
+/* La identidad de cada familia se aplica al ejercicio y a sus piezas. */
+@media screen {
+    .worksheet .actividad {
+        border: 1px solid #dbe5e4;
+        border-top: 3px solid var(--familia);
+        border-radius: 18px;
+        background: linear-gradient(160deg, var(--familia-fondo), white 9rem);
+    }
+    .worksheet .actividad h3 { background: transparent; }
+    .worksheet .actividad .activity-heading-label { background: white; }
+    .simbolo-actividad {
+        flex: none; width: 1.65em; height: 1.65em; padding: .3em;
+        border-radius: 12px; background: var(--familia-fondo); color: var(--familia);
+        fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .actividad .simbolo-actividad { width: 1.65em; height: 1.65em; }
+    .actividad :is(.quiz-question, .syllable-exercise, .counting-row, .operation, .true-false-row) {
+        border-inline-start: 3px solid var(--familia-fondo); padding-inline-start: .6em;
+    }
+    .actividad .dibujo-palabra {
+        display: block; width: 5em; height: 4em; object-fit: contain; margin: 0 auto .4em;
+    }
+    .actividad .palabras-incompletas li { text-align: center; border-radius: 14px; background: #f8fbfa; padding: .5em; }
+}
+@media print { .simbolo-actividad, .dibujo-palabra { display: none; } }
+.ficha-alumno [hidden] { display: none !important; }
+.ficha-alumno { max-width: 60rem; margin: auto; }
+.ejercicio-alumno h2 { align-items: center; scroll-margin-top: 1rem; }
+.ejercicio-alumno .simbolo-actividad { margin-inline-start: auto; }
+.retos-alumno { display: grid; gap: 1em; }
+.reto { min-width: 0; }
+.respuestas-visuales { min-width: 0; padding: 0; margin: 0; border: 0; }
+.respuestas-visuales legend { margin-bottom: .45em; font-weight: 700; }
+.ejercicio-alumno .respuestas-visuales label { display: inline-block; position: relative; margin: .2em; cursor: pointer; }
+.respuestas-visuales input { position: absolute; opacity: 0; width: 1px; }
+.respuestas-visuales span, .banco-palabras > * {
+    display: inline-block; border-radius: 12px; padding: .35em .85em;
+    background: white; border: 1px solid #9fb9bc; color: #244955;
+}
+.respuestas-visuales input:checked + span { background: #175d68; color: white; }
+.respuestas-visuales input:focus-visible + span { outline: 3px solid #296db4; }
+.banco-palabras, .pasos-alumno { display: flex; flex-wrap: wrap; align-items: center; gap: .55em; margin: .85em 0; }
+.banco-palabras > * { font: inherit; background: var(--familia-fondo); }
+.banco-palabras .encontrada { text-decoration: line-through; background: #cff0de; }
+.ejercicio-alumno .palabra-partida input { display: inline-block; width: 4em; margin: 0 .15em; text-align: center; }
+.ejercicio-alumno:is([data-tipo=completar_palabras], [data-tipo=operaciones], [data-tipo=conteo_numeros]) .retos-alumno {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+}
+.ejercicio-alumno:is([data-tipo=completar_palabras], [data-tipo=operaciones], [data-tipo=conteo_numeros]) .reto {
+    padding: .7em; border-radius: 14px; background: #f3f8f7;
+}
+.ejercicio-alumno .tabla-juego { max-width: 100%; padding-block: .5rem; }
+.ejercicio-alumno .tabla-juego table { margin-inline: auto; width: max-content; border-collapse: collapse; }
+.ejercicio-alumno .tabla-juego caption { font-size: 1em; font-weight: 700; }
+.ejercicio-alumno .tabla-juego td { padding: 0; text-align: center; }
+.ejercicio-alumno .tabla-juego :is(td button, td input) {
+    display: block; box-sizing: border-box; width: clamp(42px, 5vw, 64px); height: clamp(42px, 5vw, 64px);
+    min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; text-align: center;
+    font: 700 clamp(22px, 2.2vw, 32px)/1 "Andika Escolar", sans-serif; background: white; color: #244955;
+}
+.ejercicio-alumno .tabla-juego td input { padding-top: .2em; }
+.ejercicio-alumno .tabla-juego td small { font: 700 12px/1.2 "Andika", sans-serif; }
+.ejercicio-alumno .tabla-juego td .encontrada { background: #c7eedc; color: #16493e; }
+.ejercicio-alumno .tabla-juego td :is(.inicio, .en-pista) { background: #fcebb5; }
+.ejercicio-alumno .tabla-juego td :focus-visible { outline: 3px solid #237991; outline-offset: -3px; }
+.ejercicio-alumno:has(.crucigrama-alumno) .retos-alumno {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%, 8em),1fr)); text-align: center;
+}
+.pasos-alumno { justify-content: center; }
+.pasos-alumno button, .reto button { border-radius: 12px; }
+.envio-final { text-align: center; }
+@media (max-width:600px) {
+    .page:has(.ficha-alumno) { width: calc(100% - 16px); margin-block: 12px; }
+    .ejercicio-alumno .tabla-juego { overscroll-behavior-x: contain; }
+    .lectura-contenido[data-imagen-posicion="izquierda"], .lectura-contenido[data-imagen-posicion="derecha"] { display: block; }
+    .lectura-contenido .lectura-ilustracion { margin-bottom: .75rem; }
+    .lectura-contenido[data-imagen-posicion="derecha"] { display: flex; flex-direction: column; }
+    .lectura-contenido[data-imagen-posicion="derecha"] > .lectura-ilustracion { order: -1; }
+    .lectura-contenido .lectura-ilustracion { transform: none; margin-top: 0; }
+}
+.asociar-alumno { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.asociar-alumno > div { display: grid; align-content: start; gap: .6em; min-width: 0; }
+.asociar-alumno button { display: grid; place-items: center; min-height: 3em; border: 1px solid #92b4b3; border-radius: 14px; background: white; color: #264951; font: inherit; }
+.asociar-alumno button[aria-pressed=true] { background: #185f68; color: white; }
+.asociar-alumno button small:not(:empty) { margin-top: .3em; background: var(--familia-fondo); padding: .1em .5em; border-radius: 8px; }
+.ejercicio-alumno[data-tipo=caligrafia] .texto-lectura { font-size: 1.65em; letter-spacing: .08em; }

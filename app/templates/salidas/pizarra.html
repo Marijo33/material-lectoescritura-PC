@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block titulo %}Pizarra digital{% endblock %}
+{% block clase_cuerpo %}vista-pizarra{% endblock %}
+{% block clase_pagina %}pizarra-page{% endblock %}
+{% block estilos_vista %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pizarra.css', v='interfaz-1') }}">
+{% endblock %}
+{% macro icono(nombre) %}
+    <svg aria-hidden="true"><use href="{{ url_for('static', filename='img/editor-icons.svg') }}#{{ nombre }}"></use></svg>
+{% endmacro %}
+{% block contenido %}
+<h1 class="sr-only">Pizarra digital</h1>
+<div class="pizarra-estudio">
+<div id="herramientas-pizarra" class="pizarra-herramientas" aria-label="Herramientas de la pizarra" role="group">
+    <h2 class="panel-herramientas-titulo">Herramientas</h2>
+    <div class="pizarra-grupo pizarra-modos" role="group" aria-label="Dibujar e insertar">
+    <button type="button" id="lapiz" aria-pressed="true">{{ icono('board-pencil') }}Lápiz</button>
+    <button type="button" id="goma" aria-pressed="false">{{ icono('eraser') }}Goma</button>
+    <button type="button" id="insertar-texto" aria-pressed="false">{{ icono('text') }}Texto</button>
+    <button type="button" id="abrir-imagen" class="secondary">{{ icono('image') }}Imagen</button>
+    <input id="imagen" type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif">
+    </div>
+    <div class="pizarra-grupo pizarra-ajustes" role="group" aria-label="Ajustes de herramienta">
+    <label id="opciones-fuente" hidden>Fuente
+        <select id="fuente">
+            <option value="Andika Escolar">Andika</option>
+            <option value="Delius Escolar">Delius</option>
+            <option value="Comic Neue Escolar">Comic Neue</option>
+            <option value="Patrick Hand Escolar">Patrick Hand</option>
+            <option value="Carta">Carta</option>
+        </select>
+    </label>
+    <label>Color <input type="color" id="color" value="#23334c"></label>
+    <label>Grosor <input id="grosor" type="range" min="1" max="32" value="5">
+        <output id="medida" for="grosor">5</output></label>
+    </div>
+    <div class="pizarra-grupo" role="group" aria-label="Lienzo e historial">
+    <label>Fondo
+        <select id="fondo-pizarra">
+            <option value="puntos" selected>Punteado</option>
+            <option value="cuadricula">Cuadriculado</option>
+            <option value="liso">Liso</option>
+        </select>
+    </label>
+    <button type="button" id="deshacer" class="secondary" disabled>Deshacer</button>
+    </div>
+</div>
+<div class="pizarra-area">
+<div class="pizarra-area-cabecera">
+    <p id="aviso-pizarra" role="status">Dibuja con el ratón, el dedo o el lápiz digital.</p>
+    <button type="button" class="secondary" id="alternar-herramientas" aria-controls="herramientas-pizarra" aria-expanded="true" aria-label="Ocultar herramientas" title="Ocultar herramientas">
+        <svg aria-hidden="true">
+            <use class="icon-ocultar" href="{{ url_for('static', filename='img/editor-icons.svg') }}#panel-hide"></use>
+            <use class="icon-mostrar" href="{{ url_for('static', filename='img/editor-icons.svg') }}#panel-show"></use>
+        </svg>
+    </button>
+</div>
+<div class="pizarra-superficie">
+<div class="pizarra-marco">
+<canvas id="lienzo" data-fondo="puntos" width="1920" height="900" tabindex="0" aria-label="Pizarra de dibujo" aria-describedby="aviso-pizarra"></canvas>
+<div id="cursor-goma" class="pizarra-cursor-goma" aria-hidden="true" hidden></div>
+<input id="texto" type="text" aria-label="Texto de la pizarra" aria-describedby="aviso-pizarra" maxlength="250" hidden>
+</div>
+</div>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/pizarra.js', v='20261118-toolbar-icon-1') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ material['titulo'] }}</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg', v='2') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tema.css', v='mdi-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css', v='panel-imagen-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/actividades.css', v='panel-imagen-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compacto.css', v='interfaz-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/familia.css', v='interfaz-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editor-identidad.css', v='ficha-2') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ficha-editor.css', v='ajuste-imagenes-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ficha-comun.css', v='3') }}">
+</head>
+
+<body class="familia-docente vista-editor">
+    {% macro icon(name) -%}
+    <svg class="icon" aria-hidden="true">
+        <use href="{{ url_for('static', filename='img/editor-icons.svg') }}#{{ name }}"></use>
+    </svg>
+    {%- endmacro %}
+    {% macro opciones_fuente(fuente) -%}
+    {% if fuente == 'andika' %}
+    <option value="andika" selected hidden>Andika</option>
+    {% endif %}
+    <optgroup label="Letra imprenta">
+        <option value="delius" {{ 'selected' if fuente == 'delius' }}>Delius</option>
+        <option value="comic_neue" {{ 'selected' if fuente == 'comic_neue' }}>Comic Neue</option>
+        <option value="patrick_hand" {{ 'selected' if fuente == 'patrick_hand' }}>Patrick Hand</option>
+    </optgroup>
+    <option value="trebuchet_ms" {{ 'selected' if fuente == 'trebuchet_ms' }}>Trebuchet MS</option>
+    <option value="calibri" {{ 'selected' if fuente == 'calibri' }}>Calibri</option>
+    <optgroup label="Letra cursiva">
+        <option value="carta" {{ 'selected' if fuente == 'carta' }}>Carta</option>
+    </optgroup>
+    {%- endmacro %}
+    {% include 'includes/cabecera_docente.html' %}
+    <div class="document-toolbar no-imprimir">
+        <div class="datos-documento">
+            <a class="back-button" href="{{ url_for('web.mis_materiales') }}" aria-label="Volver a mis materiales" title="Volver a mis materiales">{{ icon('back') }}</a>
+            <h1 id="titulo-material">{{ material['titulo'] }}</h1>
+            <span class="status-badge" id="estado-material">{{ material['estado']|capitalize }}</span>
+            <button type="button" id="editar-material" class="small-secondary">Datos del material</button>
+        </div>
+        <div class="barra-letra no-imprimir" role="group" aria-labelledby="titulo-barra-letra">
+            <div class="selector-fuente">
+                <label class="barra-letra-titulo" id="titulo-barra-letra" for="selector-fuente">Tipografía de la ficha</label>
+                <span class="muestra-fuente" id="muestra-fuente" data-fuente="{{ material['fuente'] }}"
+                    aria-hidden="true">Aa</span>
+                <select id="selector-fuente">
+                    {{ opciones_fuente(material['fuente']) }}
+                </select>
+            </div>
+            <div class="opciones-tamano" role="radiogroup" aria-label="Tamaño de letra">
+                <button type="button" role="radio" data-tamano="pequena"
+                    aria-checked="{{ 'true' if material['tamano_letra'] == 'pequena' else 'false' }}"
+                    title="Letra pequeña" aria-label="Letra pequeña">A</button>
+                <button type="button" role="radio" data-tamano="normal"
+                    aria-checked="{{ 'true' if material['tamano_letra'] == 'normal' else 'false' }}"
+                    title="Letra normal" aria-label="Letra normal">A</button>
+                <button type="button" role="radio" data-tamano="grande"
+                    aria-checked="{{ 'true' if material['tamano_letra'] == 'grande' else 'false' }}"
+                    title="Letra grande" aria-label="Letra grande">A</button>
+            </div>
+        </div>
+        <div class="document-actions">
+            <button type="submit" form="formulario-actividad" id="guardar-material">{{ icon('save') }}Guardar</button>
+            <button type="button" id="vista-previa">{{ icon('eye') }}Vista previa</button>
+            <button type="button" id="imprimir-material">{{ icon('file') }}PDF</button>
+            <button type="button" id="presentar-material" class="boton-principal">{{ icon('play') }}Presentar</button>
+        </div>
+    </div>
+    <p id="mensaje-editor" role="status" class="no-imprimir"></p>
+    <dialog id="dialogo-material" class="no-imprimir" aria-labelledby="titulo-dialogo-material">
+        <form id="formulario-material" data-api="{{ url_for('materiales.detalle', material_id=material['id']) }}">
+            <h2 id="titulo-dialogo-material">Datos del material</h2>
+            <p>
+                <label for="material-titulo">Título del material</label>
+                <input id="material-titulo" name="titulo" maxlength="80" value="{{ material['titulo'] }}"
+                    pattern=".*\p{L}.*\p{L}.*" title="El título debe incluir al menos dos letras." required>
+            </p>
+            <p>
+                <label for="material-grado">Grado</label>
+                <input id="material-grado" name="grado" maxlength="50" value="{{ material['grado'] }}"
+                    list="grados-sugeridos" autocomplete="off" pattern=".*[\p{L}\p{N}].*"
+                    title="El grado debe incluir letras o números." required>
+                <datalist id="grados-sugeridos">
+                    <option value="1.º de primaria"></option>
+                    {% if material['grado'] != '1.º de primaria' %}<option value="{{ material['grado'] }}"></option>{%
+                    endif %}
+                </datalist>
+            </p>
+            <p>
+                <label for="material-materia">Materia</label>
+                <select id="material-materia" name="materia">
+                    <option value="lenguaje" {{ 'selected' if material['materia']=='lenguaje' }}>Lenguaje</option>
+                    <option value="matematica" {{ 'selected' if material['materia']=='matematica' }}>Matemática</option>
+                </select>
+            </p>
+            <p>
+                <label for="material-tema">Tema (opcional)</label>
+                <input id="material-tema" name="tema" maxlength="100" value="{{ material['tema'] }}"
+                    pattern="(?:\s*|.*\p{L}.*)" title="El tema debe incluir letras si lo indicas.">
+            </p>
+            <p class="field-help" id="ayuda-diseno-material">La tipografía y el tamaño se aplican a toda la ficha, en pantalla y en el PDF.</p>
+            <div class="campos-letra">
+                <div class="campo-fuente">
+                    <label for="material-fuente">Tipografía</label>
+                    <div class="selector-fuente-dialogo">
+                        <span class="muestra-fuente" id="muestra-fuente-dialogo"
+                            data-fuente="{{ material['fuente'] }}" aria-hidden="true">Aa</span>
+                        <select id="material-fuente" name="fuente" aria-describedby="ayuda-diseno-material">
+                            {{ opciones_fuente(material['fuente']) }}
+                        </select>
+                    </div>
+                </div>
+                <p>
+                    <label for="material-tamano">Tamaño de letra</label>
+                    <select id="material-tamano" name="tamano_letra" aria-describedby="ayuda-diseno-material">
+                        <option value="pequena" {{ 'selected' if material['tamano_letra']=='pequena' }}>Pequeño</option>
+                        <option value="normal" {{ 'selected' if material['tamano_letra']=='normal' }}>Normal</option>
+                        <option value="grande" {{ 'selected' if material['tamano_letra']=='grande' }}>Grande</option>
+                    </select>
+                </p>
+            </div>
+            <input type="hidden" name="contexto" value="{{ material['contexto'] }}">
+            <p id="mensaje-material" role="status"></p>
+            <div class="dialog-actions">
+                <button type="button" id="cancelar-material">Cancelar</button>
+                <button type="submit" class="boton-principal">Guardar datos</button>
+            </div>
+        </form>
+    </dialog>
+    <!--
+        -->
+    <div class="barra-editor no-imprimir" id="opciones-vista" hidden>
+        <label><input type="checkbox" id="modo-interactivo"> Probar lectura interactiva</label>
+        <label><input type="checkbox" id="mostrar-soluciones"> Mostrar soluciones</label>
+        <button type="button" id="cerrar-vista">Volver al editor</button>
+    </div>
+
+    <div class="editor" id="editor" data-iconos="{{ url_for('static', filename='img/editor-icons.svg') }}"
+        data-api="{{ url_for('actividades.listar', material_id=material['id']) }}"
+        data-tipos-retirados='{{ tipos_retirados|tojson }}'
+        data-upload="{{ url_for('imagenes.subir', material_id=material['id']) }}"
+        data-galeria="{{ url_for('imagenes.galeria') }}"
+        data-pdf="{{ url_for('salidas.material_pdf', material_id=material['id']) }}">
+        <aside class="panel catalog-panel" id="catalogo">
+            <h2>Actividades</h2>
+            <p class="panel-subtitle">Agrega una actividad a tu material.</p>
+            <div class="catalog-tabs" role="tablist" aria-label="Materia">
+                {% for valor, nombre in materias_catalogo %}
+                <button type="button" role="tab" id="pestana-{{ valor }}" data-materia="{{ valor }}"
+                    aria-selected="{{ 'true' if valor == material['materia'] else 'false' }}"
+                    aria-controls="catalogo-{{ valor }}">{{ nombre }}</button>
+                {% endfor %}
+            </div>
+            {% for valor, nombre in materias_catalogo %}
+            <div class="catalog-list" role="tabpanel" id="catalogo-{{ valor }}" aria-labelledby="pestana-{{ valor }}" {%
+                if valor !=material['materia'] %} hidden{% endif %}>
+                {% for item in catalogo_actividades if item.materia == valor %}
+                <button type="button" class="catalog-card" data-familia="{{ item.familia }}" data-tipo="{{ item.tipo }}"
+                    aria-label="Agregar {{ item.actividad }}" disabled>
+                    <span class="catalog-icon">{{ icon(item.icono) }}</span>
+                    <span class="catalog-copy"><strong>{{ item.actividad }}</strong>
+                        <small>{{ item.nombre }}</small>
+                        {% if item.descripcion %}<small>{{ item.descripcion }}</small>{% endif %}
+                    </span>
+                    <span class="add-icon">{{ icon('add') }}</span>
+                </button>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </aside>
+        <main class="workspace" id="documento-central" tabindex="-1" aria-label="Documento del material">
+            <div class="worksheet" id="ficha" data-letra="{{ material['letra'] }}"
+                data-fuente="{{ material['fuente'] }}"
+                data-tamano="{{ material['tamano_letra'] }}">
+                <div class="worksheet-heading">
+                    <h2 id="ficha-titulo">{{ material['titulo'] }}</h2>
+                    <p id="ficha-grado">{{ material['grado'] }}</p>
+                </div>
+                <div class="student-name">
+                    <p>Nombre: <span></span></p>
+                    <p class="fecha">Fecha: <span></span></p>
+                </div>
+                <div id="bloques"></div>
+                <!--
+                    <button type="button" id="agregar-actividad" class="add-activity no-imprimir">{{ icon('add') }} Agregar
+                        actividad</button>
+                        -->
+            </div>
+
+            <nav class="controles-presentacion no-imprimir" aria-label="Navegación de la presentación">
+                <a class="abrir-pizarra" href="{{ url_for('salidas.pizarra') }}" target="_blank" rel="noopener">Pizarra</a>
+                <button type="button" id="presentacion-anterior">{{ icon('back') }}Anterior</button>
+                <span id="presentacion-posicion" role="status"></span>
+                <button type="button" id="presentacion-siguiente" class="boton-principal">Siguiente<span
+                        class="icono-girado">{{ icon('back') }}</span></button>
+                <button type="button" id="presentacion-salir">Salir</button>
+            </nav>
+        </main>
+        <aside class="panel settings-panel">
+            <h2>Configurar actividad</h2>
+            <div class="activity-summary" id="resumen-actividad"><span class="catalog-icon" id="icono-actividad">{{
+                    icon('blank') }}</span>
+                <div><strong id="tipo-actividad">Selecciona una actividad</strong><small id="ayuda-configuracion">Haz
+                        clic en una actividad de la ficha o agrega una desde el catálogo.</small></div>
+            </div>
+            <ol class="pasos-actividad" id="pasos-actividad" hidden></ol>
+
+            <form id="formulario-actividad" hidden>
+                <fieldset id="campos-actividad">
+                    <legend>Lo que verá el estudiante</legend>
+
+                    <p>
+                        <label for="actividad-titulo">Título de la actividad</label>
+                        <small class="field-help" id="ayuda-actividad-titulo">Aparece en la ficha, arriba de la actividad.</small>
+                        <input id="actividad-titulo" maxlength="150" aria-describedby="ayuda-actividad-titulo" required>
+                    </p>
+
+                    <p>
+                        <label for="actividad-consigna">Instrucción para el estudiante</label>
+                        <small class="field-help" id="ayuda-actividad-consigna">Qué debe hacer el niño, en una oración corta.</small>
+                        <textarea id="actividad-consigna" rows="2" maxlength="500" aria-describedby="ayuda-actividad-consigna" required></textarea>
+                    </p>
+
+                    <details class="layout-options" open>
+                        <summary>Tamaño en la hoja</summary>
+                        <small id="ayuda-tamano-actividad">Dos actividades consecutivas de media fila se colocan juntas. La altura crece si el
+                            contenido lo necesita.</small>
+                        <p><label for="actividad-ancho">Ancho</label>
+                            <select id="actividad-ancho" aria-describedby="ayuda-tamano-actividad">
+                                <option value="completo">Toda la fila</option>
+                                <option value="mitad">Media fila</option>
+                            </select>
+                        </p>
+                        <p><label for="actividad-alto">Altura mínima</label>
+                            <select id="actividad-alto" aria-describedby="ayuda-tamano-actividad">
+                                <option value="automatico">Según el contenido</option>
+                                <option value="cuarto">Un cuarto de hoja</option>
+                                <option value="media">Media hoja</option>
+                            </select>
+                        </p>
+                    </details>
+                    <h3 class="titulo-contenido">Contenido</h3>
+                    <div id="opciones-nuevas" hidden></div>
+                    <div class="barra-guardar">
+                        <span id="estado-guardado" role="status"></span>
+                        <button type="submit" class="boton-principal">Guardar cambios</button>
+                    </div>
+                </fieldset>
+            </form>
+            <details id="panel-ia" data-cantidades='{{ cantidades_ia|tojson }}' data-tipos-tema='{{ tipos_ia_por_tema|tojson }}' hidden>
+                <summary>Ayuda de IA <small></small></summary>
+                <p class="ia-description">Genera un borrador para esta actividad. Tú lo revisas y decides si lo usas.
+                </p>
+                <small class="ia-note" id="ia-disponibilidad">No escribas nombres ni datos de tus estudiantes. Puedes
+                    seguir editando a mano aunque la IA no esté disponible.</small>
+
+                <label for="ia-indicaciones">Tema o contexto</label>
+                <textarea id="ia-indicaciones" rows="2" maxlength="300" aria-describedby="ia-disponibilidad"
+                    placeholder="Por ejemplo: los animales de la granja, la feria del barrio.">{{ material.tema }}</textarea>
+
+                <div class="ia-parametros" id="ia-parametros">
+                    <label id="ia-label-enfoque">Letras o sílabas a trabajar (opcional)
+                        <input id="ia-enfoque" maxlength="100" placeholder="Ej.: m, p o ma, me, mi">
+                    </label>
+                    <label>Dificultad
+                        <select id="ia-dificultad">
+                            <option value="inicial">Inicial</option>
+                            <option value="intermedio">Intermedio</option>
+                            <option value="avanzado">Avanzado</option>
+                        </select>
+                    </label>
+                    <label id="ia-label-cantidad"><span id="ia-cantidad-etiqueta">Cantidad</span>
+                        <input id="ia-cantidad" type="number" min="1" max="8" value="3">
+                    </label>
+                    <label id="ia-label-adicionales">Indicaciones adicionales (opcional)
+                        <textarea id="ia-adicionales" rows="1" maxlength="500"></textarea>
+                    </label>
+                </div>
+
+                <p>
+                    <button type="button" id="generar-ia" aria-describedby="ia-disponibilidad">
+                        Proponer contenido
+                    </button>
+                </p>
+
+                <p id="ia-estado" role="status"></p>
+
+                <div id="ia-propuesta" hidden>
+                    <h4>Propuesta para revisar</h4>
+
+                    <p class="ia-note">
+                        Revisa el vocabulario, las consignas y las respuestas.
+                        Al usarla reemplaza el contenido del formulario; podrás
+                        editarla antes de guardar.
+                    </p>
+
+                    <div id="ia-vista"></div>
+
+                    <button type="button" id="aplicar-ia">
+                        Usar propuesta
+                    </button>
+
+                    <button type="button" id="descartar-ia">
+                        Descartar
+                    </button>
+                </div>
+            </details>
+        </aside>
+    </div>
+    <script src="{{ url_for('static', filename='vendor/sweetalert2.all.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/aviso.js', v='mdi-1') }}" data-iconos="{{ url_for('static', filename='img/editor-icons.svg') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/lectura-interactiva.js', v='palabras-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/base.js', v='ayudas-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/lectura.js', v='panel-imagen-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/comprension.js', v='ayudas-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/identificacion.js', v='ayudas-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/ordenamiento.js', v='ayudas-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/asociacion.js', v='ajuste-imagenes-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/completar.js', v='ajuste-imagenes-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/escritura.js', v='ilustraciones-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/juegos.js', v='ayudas-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/matematica.js', v='ayudas-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/actividades/anteriores.js', v='ayudas-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/comun.js', v='mdi-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/formulario.js', v='posicion-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/imagenes.js', v='1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/bloques.js', v='catalogo-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/ia.js', v='ajuste-imagenes-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/vista.js', v='posicion-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/material.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor.js') }}" defer></script>
+</body>
+
+</html>

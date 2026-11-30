@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block titulo %}Materiales de lectoescritura{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg', v='2') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tema.css', v='mdi-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/general.css', v='mdi-1') }}">
+    <script src="{{ url_for('static', filename='vendor/sweetalert2.all.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/aviso.js', v='mdi-1') }}" data-iconos="{{ url_for('static', filename='img/editor-icons.svg') }}" defer></script>
+    {% block estilos %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compacto.css', v='interfaz-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/familia.css', v='interfaz-1') }}">
+    {% block estilos_vista %}{% endblock %}
+</head>
+
+<body class="familia-docente {% block clase_cuerpo %}{% endblock %}">
+    {% block cabecera %}{% include 'includes/cabecera_docente.html' %}{% endblock %}
+    <main class="page {% block clase_pagina %}{% endblock %}">
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+
+</html>

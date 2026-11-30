@@ -1,0 +1,220 @@
+/* Tipografía, superficie y tarjetas de la ficha. */
+.worksheet {
+    --relleno: 60px;
+    --letra: "Andika Escolar", "Andika", "Segoe UI", Arial, sans-serif;
+    --esquina-superior: 55px;
+    --esquina-inferior: 40px;
+    border: 1px solid #e1e6eb;
+    border-radius: 14px;
+    background-color: white;
+    /* Las esquinas y los puntos de la hoja de pg_v1. */
+    background-image:
+        radial-gradient(circle at 0 0, #a3dddd var(--esquina-superior), transparent calc(var(--esquina-superior) + 2px)),
+        radial-gradient(circle at 100% 100%, #9ed9d7 var(--esquina-inferior), transparent calc(var(--esquina-inferior) + 2px)),
+        radial-gradient(circle at 18px 90px, #f0ca66 2px, transparent 3px),
+        radial-gradient(circle at 28px 105px, #f0ca66 2px, transparent 3px),
+        radial-gradient(circle at 14px 115px, #f0ca66 2px, transparent 3px),
+        radial-gradient(circle at 96% 96%, #f0ca66 2px, transparent 3px);
+    box-shadow: 0 6px 22px #264d6226;
+    font-family: var(--letra);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+.worksheet[data-fuente="andika"] { font-feature-settings: "ss13" 0; }
+.worksheet[data-fuente="comic_neue"] { --letra: "Comic Neue Escolar", "Andika Escolar", "Andika", sans-serif; }
+.worksheet[data-fuente="patrick_hand"] { --letra: "Patrick Hand Escolar", "Andika Escolar", "Andika", sans-serif; }
+.worksheet[data-fuente="delius"] { --letra: "Delius Escolar", "Andika Escolar", "Andika", sans-serif; }
+.worksheet[data-fuente="trebuchet_ms"] { --letra: "Trebuchet MS", "Segoe UI", sans-serif; }
+.worksheet[data-fuente="calibri"] { --letra: "Calibri", Arial, sans-serif; }
+.worksheet[data-fuente="carta"] { --letra: "Carta", "Andika", sans-serif; }
+.worksheet[data-tamano="pequena"] :is(.worksheet-heading, .student-name, .actividad > :not(.block-actions, .aviso-incompleta), .ejercicio-alumno > *) { zoom: .9; }
+.worksheet[data-tamano="grande"] :is(.worksheet-heading, .student-name, .actividad > :not(.block-actions, .aviso-incompleta), .ejercicio-alumno > *) { zoom: 1.25; }
+
+.worksheet-heading {
+    margin-bottom: 22px;
+    text-align: center;
+}
+.worksheet-heading :is(h1, h2) {
+    width: auto;
+    margin: 4px 0 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--tinta);
+    font-size: clamp(27px, 3vw, 34px);
+    letter-spacing: 0;
+    line-height: 1.25;
+}
+.worksheet-heading p {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--tinta-suave);
+    font-size: clamp(16px, 1.8vw, 18px);
+    font-weight: 400;
+}
+
+.worksheet #bloques > .actividad,
+.ficha-alumno .ejercicio-alumno {
+    margin: 0;
+    padding: 14px 16px 17px;
+    border: 2px solid var(--linea);
+    border-radius: 12px;
+    background: #ffffffe6;
+    box-shadow: 0 3px 7px #19324a06;
+}
+@media screen {
+    .worksheet { container: ficha / inline-size; }
+    .worksheet #bloques > .actividad,
+    .ficha-alumno .ejercicio-alumno { padding: 24px 16px 17px; }
+    .worksheet #bloques > .actividad,
+    .ficha-alumno .ejercicio-alumno,
+    .worksheet .ficha-tarjeta {
+        border: 1px solid #dbe5e4;
+        border-top: 3px solid var(--familia, var(--azul));
+        border-radius: 18px;
+        background: linear-gradient(160deg, var(--familia-fondo, var(--azul-claro)), white 9rem);
+        box-shadow: 0 3px 7px #19324a06;
+    }
+}
+
+.worksheet #bloques > .actividad .actividad-cabecera,
+.ficha-alumno .ejercicio-alumno .actividad-cabecera {
+    display: block;
+    margin-bottom: .9rem;
+}
+.worksheet #bloques > .actividad .actividad-cabecera h3,
+.ficha-alumno .ejercicio-alumno .actividad-cabecera h2 {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    gap: 12px;
+    margin: -39px 0 12px;
+    padding: 0;
+    background: transparent;
+    color: var(--tinta);
+    font-size: clamp(22px, 2.8cqw, 24px);
+    line-height: 1.3;
+}
+.worksheet #bloques > .actividad .activity-heading-label,
+.ficha-alumno .ejercicio-alumno .activity-heading-label {
+    min-width: 0;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: white;
+    color: var(--tinta);
+    overflow-wrap: anywhere;
+}
+.worksheet #bloques > .actividad .texto-lectura,
+.ficha-alumno .ejercicio-alumno .texto-lectura {
+    padding: .55em .85em;
+    border: 0;
+    border-inline-start: 3px solid var(--familia, #458876);
+    border-radius: 0 10px 10px 0;
+    background: var(--familia-fondo, #edf6f3);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+.palabra-lectura {
+    display: inline-block;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.worksheet #bloques > .actividad .numero-actividad,
+.ficha-alumno .ejercicio-alumno .numero-actividad {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: var(--familia-fondo);
+    color: var(--familia);
+    font: 700 20px/1 "Andika", sans-serif;
+}
+.worksheet #bloques > .actividad .actividad-consigna,
+.ficha-alumno .ejercicio-alumno .actividad-consigna {
+    display: block;
+    max-width: min(100%, 38ch);
+    margin: 0 4px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--tinta);
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+:is(.activity-image, .ilustracion-principal) { --alto-ilustracion: 230px; }
+:is(.activity-image, .ilustracion-principal).tamano-pequena { --alto-ilustracion: 145px; }
+:is(.activity-image, .ilustracion-principal).tamano-grande { --alto-ilustracion: 345px; }
+
+:is(.exercise-image, .ilustracion-orden) { --ancho-ilustracion: 142px; --alto-ilustracion: 118px; }
+:is(.exercise-image, .ilustracion-orden).tamano-pequena { --ancho-ilustracion: 96px; --alto-ilustracion: 78px; }
+:is(.exercise-image, .ilustracion-orden).tamano-grande { --ancho-ilustracion: 202px; --alto-ilustracion: 162px; }
+:is(.pair-image, .ilustracion-par) { --ancho-ilustracion: 150px; --alto-ilustracion: 125px; }
+:is(.pair-image, .ilustracion-par).tamano-pequena { --ancho-ilustracion: 104px; --alto-ilustracion: 88px; }
+:is(.pair-image, .ilustracion-par).tamano-grande { --ancho-ilustracion: 184px; --alto-ilustracion: 155px; }
+:is(.complete-image, .ilustracion-completar) { --ancho-ilustracion: 94px; --alto-ilustracion: 82px; }
+:is(.complete-image, .ilustracion-completar).tamano-pequena { --ancho-ilustracion: 68px; --alto-ilustracion: 60px; }
+:is(.complete-image, .ilustracion-completar).tamano-grande { --ancho-ilustracion: 126px; --alto-ilustracion: 106px; }
+:is(.crossword-clue-image, .ilustracion-pista) { --ancho-ilustracion: 110px; --alto-ilustracion: 93px; }
+
+.counting-figures {
+    --lado-figura: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1 1 10rem;
+    gap: 5px;
+    min-width: 0;
+}
+.counting-figures.tamano-pequena { --lado-figura: 38px; }
+.counting-figures.tamano-grande { --lado-figura: 64px; }
+
+/* El dibujo se mueve dentro de su recuadro y queda junto a su ejercicio. */
+.marco-ilustracion {
+    --posicion-x: .5;
+    --escala-dibujo: clamp(.5, calc(var(--escala, 1) * var(--escala-local, 1)), 2);
+    --ancho-dibujo: calc(var(--ancho-ilustracion) * var(--escala-dibujo));
+    --alto-dibujo: calc(var(--alto-ilustracion) * var(--escala-dibujo));
+    display: flow-root;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+.marco-ilustracion:is(.crossword-clue-image, .ilustracion-pista) { --posicion-x: 0; }
+.marco-ilustracion:is(:has(.imagen-ajustable), [data-movida]) { --margen-dibujo: 36px; }
+.marco-ilustracion.figura-conteo {
+    --ancho-ilustracion: var(--lado-figura);
+    --alto-ilustracion: var(--lado-figura);
+    width: calc(var(--ancho-dibujo) + min(20px, var(--margen-dibujo, 0px)));
+}
+.dibujo-en-marco {
+    display: block;
+    width: var(--ancho-dibujo);
+    max-width: 100%;
+    height: var(--alto-dibujo);
+    margin-inline-start: calc((100% - min(100%, var(--ancho-dibujo))) * var(--posicion-x));
+    margin-block-start: var(--posicion-y, 0px);
+}
+.dibujo-en-marco > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+}
+
+@media (max-width: 1200px) { .worksheet { --relleno: 50px; } }
+@media (max-width: 600px) {
+    .worksheet { --relleno: 17px; --esquina-superior: 32px; --esquina-inferior: 25px; }
+}
+@media print {
+    .worksheet { --relleno: 48px; border: 0; border-radius: 0; box-shadow: none; }
+    .worksheet #bloques > .actividad,
+    .ficha-alumno .ejercicio-alumno { box-shadow: none; }
+}

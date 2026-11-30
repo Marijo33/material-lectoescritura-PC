@@ -1,0 +1,46 @@
+/* El botón propio ofrece el mismo control en todos los navegadores. */
+.campo-clave input::-ms-reveal { display: none; }
+.campo-clave input::-ms-clear { display: none; }
+[hidden] { display: none !important; }
+@media screen {
+    .site-header, .vista-biblioteca .site-header,
+    body:has(.bienvenida) .site-header { padding-top: 9px; padding-bottom: 9px; }
+    .site-header .brand { font-size: 18px; line-height: 1.3; }
+    .site-header .brand img { width: 34px; height: 34px; }
+    .site-header nav { gap: 12px; }
+    .site-header nav > a { font-size: 13px; }
+    .vista-biblioteca .site-header nav > a { padding: 5px 9px; }
+    .library-avatar { width: 28px; height: 28px; }
+    .page { margin-top: 24px; margin-bottom: 24px; }
+    .page form > p { margin-bottom: 11px; }
+    .page label { margin-bottom: 4px; }
+    .page input, .page select, .page textarea { min-width: 0; max-width: 100%; }
+    .vista-acceso .auth-card { width: min(840px, 100%); }
+    .vista-acceso .auth-ilustracion { min-height: 430px; padding: 28px 24px; }
+    .vista-acceso .auth-formulario { padding: 22px 28px; }
+    .vista-acceso .auth-formulario h1 { font-size: 24px; margin-bottom: 10px; }
+    .vista-acceso .auth-formulario .hint { font-size: 12px; line-height: 1.45; margin-bottom: 10px; }
+    .vista-acceso .auth-footer { margin-top: 12px; padding-top: 10px; }
+    .vista-biblioteca .library-create { padding: 20px; }
+    .library-create h2 { font-size: 20px; }
+    .library-create .elegir-letra { margin-bottom: 12px; }
+    .library-create .elegir-letra .hint { font-size: 12px; line-height: 1.4; }
+    .library-toolbar-top { margin-bottom: 12px; }
+    .library-filters { margin-top: 12px; }
+    .vista-cuenta .cuenta-page { width: min(900px, calc(100% - 40px)); margin: 24px auto; }
+    .cuenta-intro { margin-bottom: 20px; }
+    .cuenta-formulario, .cuenta-resumen { padding: 24px; }
+    .cuenta-formulario h2 { margin-bottom: 18px; }
+    .cuenta-ilustracion { height: 150px; margin-top: 16px; }
+    .cuenta-avatar { width: 54px; height: 54px; margin-bottom: 12px; }
+    .cuenta-acciones { padding-top: 16px; margin-top: 18px; }
+    .app-header { padding-inline: 20px; }
+    .settings-panel form p { margin-bottom: 10px; }
+    .settings-panel :is(input, select, textarea) { box-sizing: border-box; max-width: 100%; min-width: 0; }
+}
+@media screen and (max-width: 760px) {
+    .vista-acceso .auth-ilustracion { min-height: 155px; padding: 18px; }
+    .vista-acceso .auth-formulario { padding: 20px; }
+    .page input:not([type=radio]):not([type=checkbox]), .page select { font-size: 16px; }
+    .site-header nav { flex-wrap: wrap; }
+}
