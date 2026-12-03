@@ -1,6 +1,7 @@
 from flask import Blueprint, abort, render_template
 from app.docente import DOCENTE_LOCAL_ID
 from app.ia.sugerencias import CANTIDADES, SUGERENCIAS
+from app.materiales.models import FUENTE_POR_DEFECTO
 from app.materiales.services import obtener_material
 from app.actividades.catalog import CATALOGO_ACTIVIDADES, MATERIAS_CATALOGO, TIPOS_RETIRADOS
 from app.actividades.tipos.comunes import BIBLIOTECA
@@ -15,7 +16,7 @@ def inicio():
 
 @web_bp.get("/materiales", strict_slashes=False)
 def mis_materiales():
-    return render_template("materiales/lista.html")
+    return render_template("materiales/lista.html", fuente_por_defecto=FUENTE_POR_DEFECTO)
 
 
 @web_bp.get("/materiales/<string:material_id>/editor")

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from 'materiales/opciones_fuente.html' import opciones_fuente %}
 {% block clase_cuerpo %}vista-biblioteca{% endblock %}
 {% block estilos_vista %}<link rel="stylesheet" href="{{ url_for('static', filename='css/biblioteca-v10.css', v='v10-estilos-1') }}">{% endblock %}
 {% block titulo %}Mis materiales{% endblock %}
@@ -41,19 +42,10 @@
         <fieldset class="elegir-letra">
             <legend>Tipografía de la ficha</legend>
             <div class="fuente-selector-formulario">
-                <span class="muestra-fuente" id="muestra-fuente-crear" data-fuente="delius"
+                <span class="muestra-fuente" id="muestra-fuente-crear" data-fuente="{{ fuente_por_defecto }}"
                     aria-hidden="true">Aa</span>
                 <select id="fuente" name="fuente" aria-label="Tipografía de la ficha">
-                    <optgroup label="Letra imprenta">
-                        <option value="delius" selected>Delius</option>
-                        <option value="comic_neue">Comic Neue</option>
-                        <option value="patrick_hand">Patrick Hand</option>
-                    </optgroup>
-                    <option value="trebuchet_ms">Trebuchet MS</option>
-                    <option value="calibri">Calibri</option>
-                    <optgroup label="Letra cursiva">
-                        <option value="carta">Carta</option>
-                    </optgroup>
+                    {{ opciones_fuente(fuente_por_defecto) }}
                 </select>
             </div>
             <div class="tamanos-letra">

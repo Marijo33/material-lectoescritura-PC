@@ -87,21 +87,18 @@ function llenarFormulario() {
     () => formulario.dispatchEvent(new Event("input")), bloquear);
 }
 
-async function puedeCambiar() {
-  return (
-    !modificado ||
-    confirmar("Hay cambios sin guardar en esta actividad. ¿Quieres descartarlos?", "Descartar cambios", true)
-  );
-}
-
 async function seleccionarActividad(id) {
-  if (ocupado || id === seleccionada || !(await puedeCambiar())) {
+  if (ocupado || id === seleccionada) {
     return;
   }
 
   const actividad = actividades.find((a) => a.id === id);
 
   if (!actividad) {
+    return;
+  }
+
+  if (modificado && !(await guardarActividad({ automatico: true }))) {
     return;
   }
 
@@ -156,11 +153,13 @@ function prepararSolicitud() {
   };
 }
 
-formulario.addEventListener("submit", async (evento) => {
-  evento.preventDefault();
-
+async function guardarActividad({ automatico = false } = {}) {
   if (ocupado || !borrador) {
-    return;
+    return false;
+  }
+
+  if (automatico && !formulario.reportValidity()) {
+    return false;
   }
 
   const posicion = posicionDelEditor();
@@ -180,12 +179,16 @@ formulario.addEventListener("submit", async (evento) => {
     })) {
       modificado = false;
       mostrarEstadoGuardado();
-      avisar("No hay cambios por guardar.", "info");
-      return;
+      if (!automatico) avisar("No hay cambios por guardar.", "info");
+      return true;
     }
 
     bloquear(true);
-    mostrarCarga("Guardando...");
+    if (automatico) {
+      mostrarEstadoGuardado("Guardando actividad...");
+    } else {
+      mostrarCarga("Guardando...");
+    }
 
     const datos = await consultarApi(`${editor.dataset.api}/${seleccionada}`, {
       method: "PUT",
@@ -211,17 +214,24 @@ formulario.addEventListener("submit", async (evento) => {
     $("estado-material").textContent = "Borrador";
     if (datos.actividad.incompleta) {
       avisar(`Actividad guardada, pero está incompleta. ${datos.actividad.incompleta}`, "warning");
-    } else {
+    } else if (!automatico) {
       avisar("Actividad guardada.");
     }
+    return true;
   } catch (error) {
     avisar(error.message, "error");
+    return false;
   } finally {
     cerrarCarga();
     bloquear(false);
     dibujarBloques({ actualizadas });
     restaurarPosicionDelEditor(posicion);
   }
+}
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  return guardarActividad();
 });
 
 catalogo.addEventListener("click", async (evento) => {
@@ -236,7 +246,11 @@ catalogo.addEventListener("click", async (evento) => {
 
   const boton = evento.target.closest("button[data-tipo]");
 
-  if (!boton || ocupado || !(await puedeCambiar())) {
+  if (!boton || ocupado) {
+    return;
+  }
+
+  if (modificado && !(await guardarActividad({ automatico: true }))) {
     return;
   }
 

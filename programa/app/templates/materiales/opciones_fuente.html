@@ -1,0 +1,15 @@
+{% macro opciones_fuente(fuente) -%}
+    {% if fuente == 'andika' %}
+    <option value="andika" selected hidden>Andika</option>
+    {% endif %}
+    <optgroup label="Letra imprenta">
+        <option value="delius" {{ 'selected' if fuente == 'delius' }}>Delius</option>
+        <option value="comic_neue" {{ 'selected' if fuente == 'comic_neue' }}>Comic Neue</option>
+        <option value="patrick_hand" {{ 'selected' if fuente == 'patrick_hand' }}>Patrick Hand</option>
+        <option value="trebuchet_ms" {{ 'selected' if fuente == 'trebuchet_ms' }}>Trebuchet MS</option>
+        <option value="calibri" {{ 'selected' if fuente == 'calibri' }}>Calibri</option>
+    </optgroup>
+    <optgroup label="Letra cursiva">
+        <option value="carta" {{ 'selected' if fuente == 'carta' }}>Carta</option>
+    </optgroup>
+{%- endmacro %}

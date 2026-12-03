@@ -90,8 +90,9 @@ def actualizar_material(material_id, usuario_id, titulo, grado, materia, tema, c
     material.materia = materia
     material.tema = tema
     material.contexto = contexto
-    material.letra = letra
-    material.fuente = fuente
+    if fuente is not None:
+        material.letra = letra
+        material.fuente = fuente
     material.tamano_letra = tamano_letra
     material.actualizado_en = db.func.current_timestamp()
     db.session.commit()

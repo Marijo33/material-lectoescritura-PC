@@ -24,21 +24,7 @@
         <use href="{{ url_for('static', filename='img/editor-icons.svg') }}#{{ name }}"></use>
     </svg>
     {%- endmacro %}
-    {% macro opciones_fuente(fuente) -%}
-    {% if fuente == 'andika' %}
-    <option value="andika" selected hidden>Andika</option>
-    {% endif %}
-    <optgroup label="Letra imprenta">
-        <option value="delius" {{ 'selected' if fuente == 'delius' }}>Delius</option>
-        <option value="comic_neue" {{ 'selected' if fuente == 'comic_neue' }}>Comic Neue</option>
-        <option value="patrick_hand" {{ 'selected' if fuente == 'patrick_hand' }}>Patrick Hand</option>
-    </optgroup>
-    <option value="trebuchet_ms" {{ 'selected' if fuente == 'trebuchet_ms' }}>Trebuchet MS</option>
-    <option value="calibri" {{ 'selected' if fuente == 'calibri' }}>Calibri</option>
-    <optgroup label="Letra cursiva">
-        <option value="carta" {{ 'selected' if fuente == 'carta' }}>Carta</option>
-    </optgroup>
-    {%- endmacro %}
+    {% from 'materiales/opciones_fuente.html' import opciones_fuente %}
     {% include 'includes/cabecera_docente.html' %}
     <div class="document-toolbar no-imprimir">
         <div class="datos-documento">
@@ -331,7 +317,7 @@
     <script src="{{ url_for('static', filename='js/actividades/matematica.js', v='ayudas-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/actividades/anteriores.js', v='ayudas-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/comun.js', v='mdi-1') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/editor/formulario.js', v='posicion-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/formulario.js', v='guardado-automatico-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/imagenes.js', v='1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/bloques.js', v='catalogo-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/ia.js', v='ajuste-imagenes-1') }}" defer></script>

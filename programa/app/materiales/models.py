@@ -2,6 +2,7 @@ from app.extensions import db
 from app.identificadores import generar_id
 
 GRADO_POR_DEFECTO = "1.º de primaria"
+FUENTE_POR_DEFECTO = "trebuchet_ms"
 MATERIAS = ("lenguaje", "matematica")
 LETRAS = ("imprenta", "carta")
 FUENTES = (
@@ -36,7 +37,7 @@ class Material(db.Model):
     tema = db.Column(db.Text, nullable=False, default="", server_default=db.text("''"))
     contexto = db.Column(db.Text, nullable=False, default="", server_default=db.text("''"))
     letra = db.Column(db.Text, nullable=False, default="imprenta", server_default="imprenta")
-    fuente = db.Column(db.Text, nullable=False, default="andika", server_default="andika")
+    fuente = db.Column(db.Text, nullable=False, default=FUENTE_POR_DEFECTO, server_default=FUENTE_POR_DEFECTO)
     tamano_letra = db.Column(db.Text, nullable=False, default="normal", server_default="normal")
     estado = db.Column(db.Text, nullable=False, default="borrador", server_default="borrador")
     creado_en = db.Column(db.Text, nullable=False, server_default=db.func.current_timestamp())

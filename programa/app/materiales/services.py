@@ -2,7 +2,7 @@ import re
 import unicodedata
 
 from app.materiales import repository
-from app.materiales.models import FUENTES, LETRAS, MATERIAS, TAMANOS_LETRA
+from app.materiales.models import FUENTE_POR_DEFECTO, FUENTES, LETRAS, MATERIAS, TAMANOS_LETRA
 from app.textos import revisar_texto
 
 
@@ -46,26 +46,27 @@ def validar_titulo(datos):
     return revisar_texto(valor, "título", 80)
 
 
-def leer_datos(datos):
+def leer_datos(datos, *, fuente_por_defecto):
     materia = datos.get("materia", "lenguaje")
 
     if not isinstance(materia, str) or materia not in MATERIAS:
         raise ValueError("Selecciona la materia: lenguaje o matemática.")
 
     if "fuente" in datos:
-        fuente = datos.get("fuente")
-    else:
-        letra_anterior = datos.get("letra", "imprenta")
+        fuente = datos["fuente"]
+        if fuente not in FUENTES:
+            raise ValueError("Elige una tipografía disponible.")
+    elif "letra" in datos:
+        letra_anterior = datos["letra"]
         if letra_anterior not in LETRAS:
             raise ValueError("Elige la letra: imprenta o carta.")
         fuente = "carta" if letra_anterior == "carta" else "andika"
+    else:
+        fuente = fuente_por_defecto
     tamano_letra = datos.get("tamano_letra", "normal")
 
-    if not isinstance(fuente, str) or fuente not in FUENTES:
-        raise ValueError("Elige una tipografía disponible.")
-
     # La columna antigua se conserva para materiales y vistas que aún la consultan.
-    letra = "carta" if fuente == "carta" else "imprenta"
+    letra = None if fuente is None else ("carta" if fuente == "carta" else "imprenta")
 
     if tamano_letra not in TAMANOS_LETRA:
         raise ValueError("Elige el tamaño de letra: pequeño, normal o grande.")
@@ -83,7 +84,9 @@ def leer_datos(datos):
 
 
 def crear_material(usuario_id, datos):
-    material_id = repository.insertar_material(usuario_id, **leer_datos(datos))
+    material_id = repository.insertar_material(
+        usuario_id, **leer_datos(datos, fuente_por_defecto=FUENTE_POR_DEFECTO),
+    )
     return repository.buscar_material(material_id, usuario_id)
 
 
@@ -91,7 +94,7 @@ def actualizar_material(material_id, usuario_id, datos):
     material = repository.actualizar_material(
         material_id,
         usuario_id,
-        **leer_datos(datos),
+        **leer_datos(datos, fuente_por_defecto=None),
     )
 
     if material is None:

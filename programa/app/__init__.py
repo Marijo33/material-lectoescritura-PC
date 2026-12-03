@@ -45,7 +45,7 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     if not app.config.get("SECRET_KEY"):
-        raise RuntimeError("Falta la clave local. Ejecuta instalar.ps1.")
+        raise RuntimeError("Falta la clave local. Ejecuta Instalar.cmd.")
 
     @app.before_request
     def limitar_acceso_local():
