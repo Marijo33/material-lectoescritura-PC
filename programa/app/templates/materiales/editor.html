@@ -30,7 +30,6 @@
         <div class="datos-documento">
             <a class="back-button" href="{{ url_for('web.mis_materiales') }}" aria-label="Volver a mis materiales" title="Volver a mis materiales">{{ icon('back') }}</a>
             <h1 id="titulo-material">{{ material['titulo'] }}</h1>
-            <span class="status-badge" id="estado-material">{{ material['estado']|capitalize }}</span>
             <button type="button" id="editar-material" class="small-secondary">Datos del material</button>
         </div>
         <div class="barra-letra no-imprimir" role="group" aria-labelledby="titulo-barra-letra">
@@ -317,9 +316,9 @@
     <script src="{{ url_for('static', filename='js/actividades/matematica.js', v='ayudas-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/actividades/anteriores.js', v='ayudas-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/comun.js', v='mdi-1') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/editor/formulario.js', v='guardado-automatico-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/formulario.js', v='guardado-automatico-2') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/imagenes.js', v='1') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/editor/bloques.js', v='catalogo-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editor/bloques.js', v='catalogo-2') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/ia.js', v='ajuste-imagenes-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/vista.js', v='posicion-1') }}" defer></script>
     <script src="{{ url_for('static', filename='js/editor/material.js') }}" defer></script>

@@ -39,7 +39,8 @@ class Material(db.Model):
     letra = db.Column(db.Text, nullable=False, default="imprenta", server_default="imprenta")
     fuente = db.Column(db.Text, nullable=False, default=FUENTE_POR_DEFECTO, server_default=FUENTE_POR_DEFECTO)
     tamano_letra = db.Column(db.Text, nullable=False, default="normal", server_default="normal")
-    estado = db.Column(db.Text, nullable=False, default="borrador", server_default="borrador")
+    # Columna histórica, conservada para compatibilidad con las bases instaladas.
+    estado = db.Column(db.Text, nullable=False, server_default="borrador")
     creado_en = db.Column(db.Text, nullable=False, server_default=db.func.current_timestamp())
     actualizado_en = db.Column(db.Text, nullable=False, server_default=db.func.current_timestamp())
     eliminado_en = db.Column(db.Text)
@@ -66,12 +67,10 @@ class Material(db.Model):
             "letra": self.letra,
             "fuente": self.fuente,
             "tamano_letra": self.tamano_letra,
-            "estado": self.estado,
             "creado_en": self.creado_en,
             "actualizado_en": self.actualizado_en,
             "eliminado_en": self.eliminado_en,
         }
 
-    def marcar_borrador(self):
-        self.estado = "borrador"
+    def registrar_modificacion(self):
         self.actualizado_en = db.func.current_timestamp()

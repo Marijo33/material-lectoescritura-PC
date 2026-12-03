@@ -48,10 +48,6 @@
 .vista-biblioteca .filtros-materiales p { margin: 0; }
 .vista-biblioteca .filtros-materiales label { font-size: 13px; color: #4f687b; }
 .vista-biblioteca .filtros-materiales :is(input, select) { background: #f7fbfa; font-size: 14px; }
-.library-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.library-filters button { background: #fff; color: #4f687b; border: 1px solid var(--linea); padding: 7px 16px; font-size: 13px; }
-.library-filters button:hover { background: #f0f8f8; color: var(--azul-oscuro); }
-.library-filters button[aria-pressed=true] { background: #ddf4f5; border-color: #b8dfe1; color: #106c75; }
 #estado-lista { font-size: 13px; color: var(--tinta-suave); margin: 16px 0; }
 .vista-biblioteca #lista-materiales { display: grid; gap: 0; }
 .vista-biblioteca #lista-materiales li.library-card {
@@ -88,7 +84,6 @@
 .library-card-body h3 { grid-column: 1; margin: 0; }
 .vista-biblioteca #lista-materiales .library-card-body h3 :is(a,span) { font-size: 18px; line-height: 1.35; }
 .library-card-body .datos-material { margin-top: 3px; }
-.library-card[data-estado=revisado] .datos-material .estado { background: #e3f3eb; color: #285a48; }
 .library-card-body .datos-material .tema { flex-basis: 100%; padding: 0; margin-top: 5px; background: transparent; }
 .vista-biblioteca #lista-materiales .modified-date { grid-column: 1; font-size: 12px; margin: 2px 0 0; }
 .library-card-body .acciones-material { grid-row: 1 / span 3; display: flex; flex-wrap: wrap; gap: 8px; }

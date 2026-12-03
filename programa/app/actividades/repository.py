@@ -54,7 +54,7 @@ def insertar_actividad(material_id, usuario_id, tipo, plantilla):
         respuestas=plantilla["respuestas"],
     )
     db.session.add(actividad)
-    material.marcar_borrador()
+    material.registrar_modificacion()
     db.session.commit()
 
     return actividad.a_dict()
@@ -82,7 +82,7 @@ def actualizar_asociacion(
         actividad.configuracion = {**actividad.configuracion, **diseno}
     actividad.requiere_revision = 1
     actividad.actualizado_en = db.func.current_timestamp()
-    material.marcar_borrador()
+    material.registrar_modificacion()
     db.session.commit()
 
     return actividad.a_dict()
@@ -119,7 +119,7 @@ def actualizar_contenido(
     actividad.incompleta = incompleta
     actividad.requiere_revision = 1
     actividad.actualizado_en = db.func.current_timestamp()
-    material.marcar_borrador()
+    material.registrar_modificacion()
     db.session.commit()
 
     return actividad.a_dict()
@@ -150,7 +150,7 @@ def eliminar_actividad(material_id, actividad_id, usuario_id):
     if material.actividades:
         reordenar(list(material.actividades))
 
-    material.marcar_borrador()
+    material.registrar_modificacion()
     db.session.commit()
 
     return [restante.a_dict() for restante in material.actividades]
@@ -164,7 +164,7 @@ def ordenar_actividades(material_id, usuario_id, orden):
         raise ValueError("El orden debe incluir cada actividad del material una sola vez.")
 
     reordenar([actuales[actividad_id] for actividad_id in orden])
-    material.marcar_borrador()
+    material.registrar_modificacion()
     db.session.commit()
 
     return [actividad.a_dict() for actividad in material.actividades]
@@ -194,7 +194,7 @@ def duplicar_actividad(material_id, actividad_id, usuario_id):
     # La copia queda justo después de la original.
     actividades.insert(actividades.index(original) + 1, copia)
     reordenar(actividades)
-    material.marcar_borrador()
+    material.registrar_modificacion()
     db.session.commit()
 
     return copia.a_dict(), [actividad.a_dict() for actividad in material.actividades]

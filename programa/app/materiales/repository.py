@@ -27,7 +27,6 @@ def listar_por_usuario(usuario_id, papelera=False):
             "grado": material.grado,
             "materia": material.materia,
             "tema": material.tema,
-            "estado": material.estado,
             "creado_en": material.creado_en,
             "actualizado_en": material.actualizado_en,
             "eliminado_en": material.eliminado_en,
@@ -94,7 +93,7 @@ def actualizar_material(material_id, usuario_id, titulo, grado, materia, tema, c
         material.letra = letra
         material.fuente = fuente
     material.tamano_letra = tamano_letra
-    material.actualizado_en = db.func.current_timestamp()
+    material.registrar_modificacion()
     db.session.commit()
 
     return material.a_dict()

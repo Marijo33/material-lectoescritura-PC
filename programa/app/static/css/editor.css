@@ -84,11 +84,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--principal);
 .document-toolbar h1{font-size:20px;
     margin:0;
     font-weight:700}
-.status-badge{padding:2px 10px;
-    border-radius:15px;
-    background:#e9edf1;
-    color:#24354c;
-    font-size:13px}
 .document-actions{display:flex;
     gap:13px;
     margin-left:auto}
@@ -427,7 +422,6 @@ fieldset p{margin:0 0 17px}
 .brand .icon{width:28px}
 .document-toolbar h1{font-size:16px}
 .document-toolbar{gap:9px}
-.status-badge{font-size:11px}
 .document-actions{gap:5px;
     justify-content:space-between}
 .document-actions button{font-size:12px;

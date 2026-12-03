@@ -36,7 +36,6 @@
 .document-toolbar{flex-wrap:wrap;gap:8px 14px;height:auto;min-height:66px;padding:8px 18px}
 .datos-documento{display:flex;flex:1 1 270px;min-width:0;align-items:center;gap:8px}
 .document-toolbar h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
-.document-toolbar .status-badge{background:var(--azul-claro);color:var(--azul-oscuro)}
 .vista-editor :is(.document-toolbar,.barra-guardar,.controles-presentacion,dialog) button,
 .vista-editor :is(.document-actions a,.back-button,.abrir-pizarra) {
     min-height:var(--alto-control);

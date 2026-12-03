@@ -211,7 +211,6 @@ async function guardarActividad({ automatico = false } = {}) {
       if (detalles[indice] !== undefined) seccion.open = detalles[indice];
     });
 
-    $("estado-material").textContent = "Borrador";
     if (datos.actividad.incompleta) {
       avisar(`Actividad guardada, pero está incompleta. ${datos.actividad.incompleta}`, "warning");
     } else if (!automatico) {
@@ -274,7 +273,6 @@ catalogo.addEventListener("click", async (evento) => {
     bloquear(false);
     await seleccionarActividad(datos.actividad.id);
 
-    $("estado-material").textContent = "Borrador";
     avisar("Actividad agregada.");
   } catch (error) {
     console.error("No se pudo completar la incorporación de la actividad.", error);

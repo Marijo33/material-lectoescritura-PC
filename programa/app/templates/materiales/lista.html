@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from 'materiales/opciones_fuente.html' import opciones_fuente %}
 {% block clase_cuerpo %}vista-biblioteca{% endblock %}
-{% block estilos_vista %}<link rel="stylesheet" href="{{ url_for('static', filename='css/biblioteca-v10.css', v='v10-estilos-1') }}">{% endblock %}
+{% block estilos_vista %}<link rel="stylesheet" href="{{ url_for('static', filename='css/biblioteca-v10.css', v='biblioteca-2') }}">{% endblock %}
 {% block titulo %}Mis materiales{% endblock %}
 {% block contenido %}
 <h1 class="sr-only">Mis materiales</h1>
@@ -89,12 +89,6 @@
             </select>
         </p>
     </div>
-
-    <div class="library-filters" role="group" aria-label="Filtrar por estado">
-        <button type="button" data-estado="" aria-pressed="true">Todos</button>
-        <button type="button" data-estado="borrador" aria-pressed="false">Borradores</button>
-        <button type="button" data-estado="revisado" aria-pressed="false">Revisados</button>
-    </div>
     </div>
     <p id="estado-lista" role="status">Cargando materiales...</p>
 
@@ -103,5 +97,5 @@
 
     </section>
     </div>
-    <script src="{{ url_for('static', filename='js/materiales.js', v='mdi-1') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/materiales.js', v='biblioteca-2') }}" defer></script>
 {% endblock %}

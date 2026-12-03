@@ -14,8 +14,6 @@ const MATERIAS = { lenguaje: "Lenguaje", matematica: "Matemática" };
 let materiales = [];
 let papelera = [];
 let enPapelera = false;
-let filtroEstado = "";
-const filtrosEstado = document.querySelectorAll("[data-estado]");
 
 selectorFuenteCrear.addEventListener("change", () => {
     muestraFuenteCrear.dataset.fuente = selectorFuenteCrear.value;
@@ -90,7 +88,7 @@ function mostrarMateriales() {
     pestanaPapelera.textContent = papelera.length ? `Papelera (${papelera.length})` : "Papelera";
     notaPapelera.hidden = !enPapelera;
 
-    document.querySelector(".library-filters").hidden = enPapelera;
+    lista.classList.toggle("en-papelera", enPapelera);
     const todos = enPapelera ? papelera : materiales;
 
     if (todos.length === 0) {
@@ -103,7 +101,6 @@ function mostrarMateriales() {
     const busqueda = normalizar(buscador.value.trim());
     const visibles = todos.filter((material) =>
         (!filtroMateria.value || material.materia === filtroMateria.value)
-        && (enPapelera || !filtroEstado || material.estado === filtroEstado)
         && (!busqueda || normalizar(`${material.titulo} ${material.tema}`).includes(busqueda))
     );
 
@@ -114,7 +111,6 @@ function mostrarMateriales() {
     for (const material of visibles) {
         const elemento = document.createElement("li");
         elemento.dataset.materia = material.materia;
-        elemento.dataset.estado = enPapelera ? "papelera" : material.estado;
         elemento.className = "library-card";
         let titulo;
 
@@ -137,7 +133,6 @@ function mostrarMateriales() {
         for (const [clase, texto] of [
             ["materia", MATERIAS[material.materia]],
             ["grado", material.grado],
-            ["estado", enPapelera ? "" : material.estado === "borrador" ? "Borrador" : "Revisado"],
             ["tema", material.tema ? `Tema: ${material.tema}` : ""],
             ["eliminado", enPapelera ? `Eliminado el ${fecha(material.eliminado_en)}` : ""],
         ]) {
@@ -394,8 +389,3 @@ pestanaPapelera.addEventListener("click", () => {
 buscador.addEventListener("input", mostrarMateriales);
 filtroMateria.addEventListener("change", mostrarMateriales);
 cargarMateriales();
-filtrosEstado.forEach(boton => boton.addEventListener("click", () => {
-    filtroEstado = boton.dataset.estado;
-    filtrosEstado.forEach(item => item.setAttribute("aria-pressed", item === boton));
-    mostrarMateriales();
-}));

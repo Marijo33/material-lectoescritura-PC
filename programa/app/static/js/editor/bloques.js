@@ -305,7 +305,6 @@ async function eliminarActividad(id) {
             }
         }
 
-        $("estado-material").textContent = "Borrador";
 
         bloquear(false);
 
@@ -378,7 +377,6 @@ async function moverActividad(id, cambio) {
       borrador.posicion = actual.posicion;
     }
 
-    $("estado-material").textContent = "Borrador";
     avisar("Orden actualizado.");
   } catch (error) {
     avisar(error.message, "error");
@@ -423,7 +421,6 @@ async function duplicarActividad(id) {
       borrador.posicion = actual.posicion;
     }
 
-    $("estado-material").textContent = "Borrador";
     bloquear(false);
 
     if (!modificado) {

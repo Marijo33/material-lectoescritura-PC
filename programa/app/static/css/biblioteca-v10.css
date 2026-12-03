@@ -86,10 +86,6 @@
 .vista-biblioteca .filtros-materiales p { margin: 0; }
 .vista-biblioteca .filtros-materiales label { font-size: 13px; color: #4f687b; }
 .vista-biblioteca .filtros-materiales :is(input, select) { background: #f4f8fc; border-color: #dbe7f2; border-radius: 9px; font-size: 14px; }
-.library-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.library-filters button { background: #fff; color: #4f687b; border: 1px solid var(--linea); padding: 7px 16px; border-radius: 20px; font-size: 13px; }
-.library-filters button:hover { background: #f0f8f8; color: var(--azul-oscuro); }
-.library-filters button[aria-pressed=true] { background: #ddf4f5; border-color: #b8dfe1; color: var(--azul-oscuro); }
 #estado-lista { font-size: 13px; color: var(--tinta-suave); margin: 16px 0; }
 
 .vista-biblioteca #lista-materiales { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 20px; }
@@ -117,21 +113,18 @@
     text-decoration: none;
 }
 .vista-biblioteca #lista-materiales [data-materia=matematica] .library-preview { background: radial-gradient(circle at 0 0, #ddd4f4 0 32px, transparent 33px), radial-gradient(circle at 100% 100%, #eee5fa 0 25px, transparent 26px), #fffefa; }
-.vista-biblioteca #lista-materiales .library-preview::after {
+.vista-biblioteca #lista-materiales.en-papelera .library-preview::after {
+    content: "En la papelera";
     position: absolute;
     top: 0;
     right: 0;
     z-index: 1;
     padding: 4px 10px;
     border-radius: 0 9px 0 9px;
-    background: #fff0da;
-    color: #825a28;
+    background: #f8e8ea;
+    color: #8b404c;
     font-size: 11px;
 }
-.vista-biblioteca #lista-materiales [data-estado=borrador] .library-preview::after { content: "Borrador"; }
-.vista-biblioteca #lista-materiales [data-estado=revisado] .library-preview::after { content: "Revisado"; background: #dff4ec; color: #316b55; }
-.vista-biblioteca #lista-materiales [data-estado=papelera] .library-preview::after { content: "En la papelera"; background: #f8e8ea; color: #8b404c; }
-.preview-status { position: absolute; top: 0; right: 0; background: #fff0da; color: #825a28; font-size: 11px; padding: 4px 10px; border-radius: 0 9px 0 9px; z-index: 1; }
 .preview-sheet { padding: 0 6px; text-align: center; }
 .preview-sheet strong { display: block; font: 700 16px/1.4 'Trebuchet MS', sans-serif; overflow: hidden; max-height: 45px; }
 .preview-mark { display: block; color: #328184; font: 700 35px/1.2 'Trebuchet MS', sans-serif; margin-bottom: 10px; }
@@ -143,7 +136,6 @@
 .library-card-body h3 { margin: 0 0 5px; }
 .vista-biblioteca #lista-materiales .library-card-body h3 :is(a, span) { font-size: 18px; line-height: 1.35; }
 .library-card-body .datos-material { margin-top: 8px; }
-.library-card-body .datos-material .estado { display: none; }
 .library-card-body .datos-material .tema { flex-basis: 100%; padding: 0; margin-top: 5px; background: transparent; }
 .vista-biblioteca #lista-materiales .modified-date { font-size: 12px; margin: 12px 0 16px; }
 .library-card-body .acciones-material { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid #edf2f4; }

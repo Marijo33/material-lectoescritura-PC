@@ -14,7 +14,7 @@ Si el campo está vacío, la aplicación puede usar una variable de entorno `GRO
 
 ## Dónde se guardan los datos
 
-SQLite guarda los materiales y las actividades en `programa/instance/lectoescritura.sqlite`. La tabla `materiales` contiene los datos de la ficha y su estado, incluida la papelera. La tabla `actividades` vincula cada actividad con su material y guarda la configuración, el contenido y las respuestas. Los archivos de imagen se guardan en `programa/instance/uploads/` y la base guarda la referencia usada en cada actividad.
+SQLite guarda los materiales y las actividades en `programa/instance/lectoescritura.sqlite`. La tabla `materiales` contiene los datos de la ficha y la fecha de envío a la papelera. La tabla `actividades` vincula cada actividad con su material y guarda la configuración, el contenido y las respuestas. Los archivos de imagen se guardan en `programa/instance/uploads/` y la base guarda la referencia usada en cada actividad.
 
 Detén la aplicación y copia la carpeta `programa/instance` completa a tu respaldo. Así guardas la base de datos, las imágenes subidas y la configuración local juntas.
 

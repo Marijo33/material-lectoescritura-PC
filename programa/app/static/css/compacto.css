@@ -26,7 +26,6 @@
     .library-create .elegir-letra { margin-bottom: 12px; }
     .library-create .elegir-letra .hint { font-size: 12px; line-height: 1.4; }
     .library-toolbar-top { margin-bottom: 12px; }
-    .library-filters { margin-top: 12px; }
     .vista-cuenta .cuenta-page { width: min(900px, calc(100% - 40px)); margin: 24px auto; }
     .cuenta-intro { margin-bottom: 20px; }
     .cuenta-formulario, .cuenta-resumen { padding: 24px; }
